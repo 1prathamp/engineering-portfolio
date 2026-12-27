@@ -1,31 +1,31 @@
-# Pratham Patil: engineering portfolio
+# Pratham Patil's engineering portfolio
 
-The source of my portfolio website: internship experience, and a write-up of each project.
+My internships and projects, all in one place.
 
-**Website: https://1prathamp.github.io/engineering-portfolio/**
+### 👉 [Visit the website](https://1prathamp.github.io/engineering-portfolio/)
 
-## Projects, newest first
+[![Streamlines from the lid-driven cavity project](projects/lid-driven-cavity/images/flow.png)](https://1prathamp.github.io/engineering-portfolio/projects/lid-driven-cavity/)
 
-Each project has its own repository.
+## Projects
 
-| Project | Repository | Write-up | Status |
-| --- | --- | --- | --- |
-| Project 2 | To follow | To follow | Working on right now |
-| Lid-driven cavity | [lid-driven-cavity](https://github.com/1prathamp/lid-driven-cavity) | [Web page](https://1prathamp.github.io/engineering-portfolio/projects/lid-driven-cavity/) | Completed |
+Newest first. Each project has its own repository with the code, results and notes.
 
-Plans for later are in [docs/project-ideas.md](docs/project-ideas.md).
+| Project | What it is | Tools | Status | Links |
+| --- | --- | --- | --- | --- |
+| Project 2 | Details to follow | To follow | Working on right now | To follow |
+| Lid-driven cavity | Flow in a box with a sliding lid, checked against published data | OpenFOAM, Python | Completed | [Write-up](https://1prathamp.github.io/engineering-portfolio/projects/lid-driven-cavity/) · [Code](https://github.com/1prathamp/lid-driven-cavity) · [Wiki](https://github.com/1prathamp/lid-driven-cavity/wiki) |
 
-## How this repository is organised
+What might come next is in [project ideas](docs/project-ideas.md).
+
+## What's in this repository
+
+Only the website lives here.
 
 - `index.html` is the home page.
-- `projects/` has one folder per project, with only its web page and pictures.
-- `assets/` has the styling, scripts and fonts. There is no build step.
-- `docs/` has project ideas and a README template for new project repositories.
-
-After changing a file in `assets/`, run `python .github/scripts/stamp_assets.py`, so browsers load the new version.
-
-To preview the site, run `python -m http.server` in this folder and open http://localhost:8000.
+- `projects/` has the web page and pictures for each project.
+- `assets/` has the styling, scripts and fonts.
+- `docs/` has project ideas, a README template and [how to edit the site](docs/editing-the-site.md).
 
 ## License
 
-[MIT](LICENSE). The bundled [Barlow font](assets/fonts/LICENSE) keeps its own license.
+[MIT](LICENSE). The [Barlow font](assets/fonts/LICENSE) has its own license.

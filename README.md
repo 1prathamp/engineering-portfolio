@@ -21,6 +21,8 @@ Plans for later: [flow past a cylinder](projects/cylinder-flow) and [airfoil lif
 - `projects/_template/` is the starting point for a new project README.
 - `index.html` and `assets/` make up the website. There is no build step.
 
+After changing a file in `assets/`, run `python .github/scripts/stamp_assets.py`, so browsers load the new version.
+
 To preview the site, run `python -m http.server` in this folder and open http://localhost:8000.
 
 ## License

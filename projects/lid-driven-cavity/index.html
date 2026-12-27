@@ -7,19 +7,20 @@
 <meta name="description" content="Laminar flow in a box with a sliding lid, simulated in OpenFOAM at Re = 100 and compared with Ghia et al. (1982).">
 <link rel="icon" href="../../assets/icon.svg">
 <link rel="stylesheet" href="../../assets/style.css">
+<script type="module" src="../../assets/files.js"></script>
 </head>
 <body>
 <header class="band blue">
 <div class="in">
 <nav aria-label="Main">
 <a href="../../index.html">1prathamp</a>
-<div><a href="../../index.html#projects">Projects</a><a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a></div>
+<div><a href="../../index.html#projects">Projects</a><a href="https://github.com/1prathamp">GitHub</a></div>
 </nav>
 <div class="hero">
 <div class="hero-text">
 <h1>Lid-driven cavity</h1>
 <p>A square box of fluid, driven by its top wall sliding to the right. Simulated in OpenFOAM at a Reynolds number of 100, and checked against published velocities.</p>
-<p><a href="https://github.com/1prathamp/engineering-portfolio/tree/main/projects/lid-driven-cavity">Case files and script</a></p>
+<p><a href="#files">See the case files and script</a></p>
 </div>
 <figure class="plot"><img src="images/flow.png" width="1024" height="864" alt="Speed in the box with streamlines. The flow is fastest under the lid and circles around a point in the upper right."></figure>
 </div>
@@ -35,26 +36,78 @@
 </dl>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in">
-<div class="split"><h2>Compared with the benchmark</h2><div class="stack">
-<figure class="plot"><img src="images/centreline-comparison.png" width="1600" height="768" alt="Two line charts of velocity along the centre lines. The OpenFOAM lines pass close to the Ghia et al. points."></figure>
-<p>The left chart shows sideways velocity from the bottom of the box to the lid. The right chart shows vertical velocity from the left wall to the right wall. The RMS difference is 0.77% of the lid speed on the left and 0.66% on the right.</p>
-<p>The simulated swirl is slightly too weak: its strongest return flow is about 6% below the benchmark value. The coarse mesh is the likely reason, but a finer mesh has not been run yet. <a href="results/comparison.csv">All the numbers (CSV)</a></p>
+<div class="split"><h2>Question</h2><div class="stack">
+<p>Does a basic OpenFOAM setup reproduce a well-known benchmark? The lid-driven cavity has simple geometry and published velocities to check against, so it is a good first test of the mesh, the settings and the way results are read out.</p>
 </div></div>
 <div class="split"><h2>Setup</h2><div class="stack">
-<ul>
-<li>The box is 0.1 m wide, the lid moves at 1 m/s, and the kinematic viscosity is 0.001 m²/s. That gives Re = 1 × 0.1 / 0.001 = 100.</li>
-<li>The flow is laminar, and fluid touching the other three walls does not move.</li>
-<li>The run covers 10 s, long enough for the lid to travel 100 box widths.</li>
-</ul>
+<div class="wide"><table>
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+<tr><td>Box</td><td>0.1 × 0.1 m, one cell deep</td><td>Size from the OpenFOAM tutorial. One cell makes the case 2D</td></tr>
+<tr><td>Lid speed, U</td><td>1 m/s to the right</td><td>Drives the flow</td></tr>
+<tr><td>Other walls</td><td>No slip</td><td>Fluid touching a wall does not move</td></tr>
+<tr><td>Kinematic viscosity, ν</td><td>0.001 m²/s</td><td>Gives Re = U L / ν = 1 × 0.1 / 0.001 = 100</td></tr>
+<tr><td>Flow model</td><td>Laminar</td><td>The benchmark flow at Re = 100 is laminar</td></tr>
+<tr><td>Mesh</td><td>20 × 20 equal cells</td><td>Tutorial default, and coarse</td></tr>
+<tr><td>Time</td><td>0 to 10 s, in steps of 0.005 s</td><td>The lid travels 100 box widths. The Courant number is about 1</td></tr>
+</table></div>
+<p>The case starts from the <code>incompressibleFluid/cavity</code> tutorial in OpenFOAM 14. Two things were changed: the viscosity (from 1e-05) and the flow model (to laminar). The tutorial’s turbulence files in <code>0/</code> are still there, but a laminar run does not use them.</p>
+</div></div>
+<div class="split"><h2>What the flow does</h2><div class="stack">
+<p>The lid drags the top layer to the right. That fluid turns down the right wall and circulates around a centre in the upper right part of the box. The lower part barely moves. The picture at the top of this page shows the speed as colour and the direction as lines.</p>
+</div></div>
+<div class="split"><h2>Compared with the benchmark</h2><div class="stack">
+<figure class="plot"><img src="images/centreline-comparison.png" width="1600" height="768" alt="Two line charts of velocity along the centre lines. The OpenFOAM lines pass close to the Ghia et al. points."></figure>
+<p>The left chart shows sideways velocity, u, from the bottom of the box to the lid. The right chart shows vertical velocity, v, from the left wall to the right wall. Each is compared with Ghia et al. at the 15 points inside the box on that line.</p>
+<div class="wide"><table>
+<tr><th>Profile</th><th>RMS difference</th><th>Largest difference</th></tr>
+<tr><td>u, vertical centre line</td><td>0.77% of lid speed</td><td>1.35%, at y/L = 0.4531</td></tr>
+<tr><td>v, horizontal centre line</td><td>0.66% of lid speed</td><td>0.90%, at x/L = 0.9453</td></tr>
+</table></div>
+<p>The simulated swirl is slightly too weak. At y/L = 0.4531 the return flow is −0.197 instead of −0.211, which is 6% below the benchmark value itself. A coarse mesh is the likely reason, since Ghia et al. used 129 × 129 grid points, but this has not been tested with a finer mesh yet.</p>
+<div><details data-file="results/comparison.csv"><summary>results/comparison.csv <span>every compared point</span></summary></details></div>
 </div></div>
 <div class="split"><h2>What I learned</h2><div class="stack">
-<p>The OpenFOAM tutorial this started from is a turbulent case at Re = 10,000, so its picture did not look like the classic cavity. Working out the Reynolds number showed what to change: the viscosity and the flow model.</p>
+<p>The unmodified tutorial is not the classic benchmark. Its viscosity gives Re = 10,000 with a turbulence model, and its picture looked wrong for a laminar cavity. Working out the Reynolds number from the box size, lid speed and viscosity explained why.</p>
+<p>Next: repeat on 40 × 40 and 80 × 80 meshes to see whether the difference shrinks, then raise the Reynolds number.</p>
+</div></div>
+<div class="split" id="files"><h2>Files</h2><div class="stack files">
+<p>Open a file to read it here or download it.</p>
+<div><h3>Case setup</h3>
+<details data-file="system/blockMeshDict"><summary>system/blockMeshDict <span>box and mesh</span></summary></details>
+<details data-file="constant/physicalProperties"><summary>constant/physicalProperties <span>viscosity</span></summary></details>
+<details data-file="constant/momentumTransport"><summary>constant/momentumTransport <span>laminar flow model</span></summary></details>
+<details data-file="0/U"><summary>0/U <span>starting and wall velocities</span></summary></details>
+<details data-file="0/p"><summary>0/p <span>starting and wall pressures</span></summary></details>
+<details data-file="system/controlDict"><summary>system/controlDict <span>solver, time and output</span></summary></details>
+<details data-file="system/fvSchemes"><summary>system/fvSchemes <span>discretisation schemes</span></summary></details>
+<details data-file="system/fvSolution"><summary>system/fvSolution <span>equation solvers</span></summary></details>
+</div>
+<div><h3>Comparison</h3>
+<details data-file="compare.py"><summary>compare.py <span>reads the result, compares it and draws both pictures</span></summary></details>
+<details data-file="reference/ghia1982-re100-u.csv"><summary>reference/ghia1982-re100-u.csv <span>published u values</span></summary></details>
+<details data-file="reference/ghia1982-re100-v.csv"><summary>reference/ghia1982-re100-v.csv <span>published v values</span></summary></details>
+</div>
+<div><h3>Tutorial files the laminar run does not use</h3>
+<details data-file="0/k"><summary>0/k</summary></details>
+<details data-file="0/epsilon"><summary>0/epsilon</summary></details>
+<details data-file="0/omega"><summary>0/omega</summary></details>
+<details data-file="0/nut"><summary>0/nut</summary></details>
+<details data-file="0/nuTilda"><summary>0/nuTilda</summary></details>
+</div>
+</div></div>
+<div class="split"><h2>Run it yourself</h2><div class="stack">
+<p>You need OpenFOAM 14 (openfoam.org), and Python 3 with NumPy and Matplotlib. Keep the files in the folders shown above, then run this from the top folder:</p>
+<pre class="command">blockMesh
+foamRun
+python3 compare.py</pre>
+<p>For a finer mesh, change <code>(20 20 1)</code> in <code>system/blockMeshDict</code> and make <code>deltaT</code> in <code>system/controlDict</code> smaller by the same factor. <code>writeInterval</code> counts time steps, so raise it by that factor too.</p>
 </div></div>
 <div class="split"><h2>Reference</h2><div class="stack">
-<p>U. Ghia, K. N. Ghia and C. T. Shin (1982), <i>Journal of Computational Physics</i> 48, 387–411.</p>
+<p>U. Ghia, K. N. Ghia and C. T. Shin, “High-Re solutions for incompressible flow using the Navier-Stokes equations and a multigrid method”, <i>Journal of Computational Physics</i> 48, 387–411 (1982).</p>
+<p>The published values are the Re = 100 columns of its centre line velocity tables, taken from online transcriptions (<a href="https://gist.github.com/ivan-pi/3e9326d18a366ffe6a8e5bfda6353219">u</a>, <a href="https://gist.github.com/ivan-pi/caa6c6737d36a9140fbcf2ea59c78b3c">v</a>).</p>
 </div></div>
 </div></section>
 </main>
-<footer class="band"><div class="in">Built with plain HTML and <a href="https://threejs.org">three.js</a>. Code is under the <a href="https://github.com/1prathamp/engineering-portfolio/blob/main/LICENSE">MIT License</a>.</div></footer>
+<footer class="band"><div class="in">Built with plain HTML and <a href="https://threejs.org">three.js</a>. Code is under the <a href="https://opensource.org/license/mit">MIT License</a>.</div></footer>
 </body>
 </html>

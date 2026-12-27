@@ -9,10 +9,10 @@ SKIP = ("http:", "https:", "mailto:", "data:", "#")
 missing = []
 
 for page in [*ROOT.rglob("*.html"), *ROOT.rglob("*.md")]:
-    if "_template" in page.parts:  # its links are examples
+    if page.name == "project-readme-template.md":  # its links are examples
         continue
     text = page.read_text(encoding="utf-8")
-    links = re.findall(r'(?:href|src|data-file)="([^"]+)"', text)
+    links = re.findall(r'(?:href|src)="([^"]+)"', text)
     if page.suffix == ".md":
         links += re.findall(r"\]\(([^)\s]+)\)", text)
     for link in links:

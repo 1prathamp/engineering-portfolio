@@ -106,11 +106,11 @@ details>a{display:inline-block;padding-block:10px}
 .jobs .card,.jobs .role{color:var(--ink)}
 .card .role{font-size:19px}
 .card .dates{font-size:16px}
-.more{padding-bottom:28px}
-.more dl{display:flex;flex-wrap:wrap;gap:14px 48px;margin:0 0 18px}
+.more{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px 32px;padding:4px 43px 32px 0}
+.more dl{display:grid;gap:16px;align-content:start;margin:0}
 .more dt{color:var(--soft);font-size:15px}
 .more dd{margin:0;font-weight:600}
-.more ul{margin:0;padding-left:1.3em;max-width:80ch}
+.more ul{margin:0;padding-left:1.2em}
 .more li+li{margin-top:8px}
 .blue .tag{color:inherit;border:1px solid;margin:0;font-size:15px}
 .tag.done{border:1px solid var(--link);color:var(--link)}
@@ -125,7 +125,8 @@ details>a{display:inline-block;padding-block:10px}
   .hero.home{grid-template-columns:minmax(0,1fr)}
   .hero-text p{font-size:18px}
   .art{display:none}
-  .card{grid-template-columns:minmax(0,1fr)}
+  .card,.more{grid-template-columns:minmax(0,1fr)}
+  .more{padding-right:0}
   .card .role{font-size:18px}
 
   /* project page sections fold up under their headings */

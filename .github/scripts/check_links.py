@@ -18,7 +18,7 @@ for page in [*ROOT.rglob("*.html"), *ROOT.rglob("*.md")]:
     for link in links:
         if link.startswith(SKIP):
             continue
-        if not (page.parent / unquote(link.split("#")[0])).exists():
+        if not (page.parent / unquote(link.split("#")[0].split("?")[0])).exists():
             missing.append(f"{page.relative_to(ROOT)}: {link}")
 
 print("\n".join(missing) or "All local links work.")

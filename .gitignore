@@ -1,29 +1,6 @@
-# OpenFOAM: keep the setup (0/, constant/, system/), leave out generated output
-processor*/
-constant/polyMesh/
-postProcessing/
-VTK/
-log.*
-*.foam
-# solved time folders such as 0.5/ or 200/ (the starting folder 0/ is kept)
-[1-9]*[0-9]/
-[1-9]/
-0.[0-9]*/
-
-# MATLAB
-*.asv
-*.autosave
-slprj/
-
 # Python
 __pycache__/
 *.pyc
-.venv/
-.ipynb_checkpoints/
-
-# Fusion and other CAD backups
-*.bak
-*.lck
 
 # Operating system and editor files
 .DS_Store

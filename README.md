@@ -1,25 +1,26 @@
 # Pratham Patil: engineering portfolio
 
-Internship experience, and engineering projects with their code, results and write-ups.
+The source of my portfolio website: internship experience, and a write-up of each project.
 
 **Website: https://1prathamp.github.io/engineering-portfolio/**
 
 ## Projects, newest first
 
-| Project | Tools | Status |
-| --- | --- | --- |
-| Project 2 | To follow | Working on right now |
-| [Lid-driven cavity](projects/lid-driven-cavity) ([web page](https://1prathamp.github.io/engineering-portfolio/projects/lid-driven-cavity/)) | OpenFOAM, Python | Completed |
+Each project has its own repository.
 
-Plans for later: [flow past a cylinder](projects/cylinder-flow) and [airfoil lift and drag](projects/airfoil).
+| Project | Repository | Write-up | Status |
+| --- | --- | --- | --- |
+| Project 2 | To follow | To follow | Working on right now |
+| Lid-driven cavity | [lid-driven-cavity](https://github.com/1prathamp/lid-driven-cavity) | [Web page](https://1prathamp.github.io/engineering-portfolio/projects/lid-driven-cavity/) | Completed |
 
-[![Speed and streamlines in the lid-driven cavity](projects/lid-driven-cavity/images/flow.png)](projects/lid-driven-cavity)
+Plans for later are in [docs/project-ideas.md](docs/project-ideas.md).
 
 ## How this repository is organised
 
-- `projects/` has one folder per project, with its files, pictures, a README and a web page.
-- `projects/_template/` is the starting point for a new project README.
-- `index.html` and `assets/` make up the website. There is no build step.
+- `index.html` is the home page.
+- `projects/` has one folder per project, with only its web page and pictures.
+- `assets/` has the styling, scripts and fonts. There is no build step.
+- `docs/` has project ideas and a README template for new project repositories.
 
 After changing a file in `assets/`, run `python .github/scripts/stamp_assets.py`, so browsers load the new version.
 

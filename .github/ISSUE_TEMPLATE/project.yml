@@ -26,6 +26,7 @@ body:
     attributes:
       label: Steps
       options:
+        - label: Create a repository for the project
         - label: Set up the model or case
         - label: Run it and collect the results
         - label: Compare with the check

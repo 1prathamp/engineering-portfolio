@@ -1,22 +1,25 @@
-# Engineering portfolio
+# Pratham Patil: engineering portfolio
 
-CAD and CFD projects using Fusion 360, OpenFOAM, MATLAB and Python.
+Internship experience, and engineering projects with their code, results and write-ups.
 
 **Website: https://1prathamp.github.io/engineering-portfolio/**
 
-## Projects
+## Projects, newest first
 
 | Project | Tools | Status |
 | --- | --- | --- |
-| [Lid-driven cavity](projects/lid-driven-cavity) | OpenFOAM, Python | Done at Re = 100 |
-| [Flow past a cylinder](projects/cylinder-flow) | OpenFOAM | Planned |
-| [Airfoil lift and drag](projects/airfoil) | Fusion 360, OpenFOAM | Planned |
+| Project 2 | To follow | Working on right now |
+| [Lid-driven cavity](projects/lid-driven-cavity) ([web page](https://1prathamp.github.io/engineering-portfolio/projects/lid-driven-cavity/)) | OpenFOAM, Python | Completed |
+
+Plans for later: [flow past a cylinder](projects/cylinder-flow) and [airfoil lift and drag](projects/airfoil).
+
+[![Speed and streamlines in the lid-driven cavity](projects/lid-driven-cavity/images/flow.png)](projects/lid-driven-cavity)
 
 ## How this repository is organised
 
-- `projects/` has one folder per project, with its files, pictures and a README.
-- `projects/_template/` is the starting point for a new project.
-- `index.html` and `assets/` make up the website. There is no build step. Each project page carries the full write-up and shows the project's files, so visitors do not need this repository.
+- `projects/` has one folder per project, with its files, pictures, a README and a web page.
+- `projects/_template/` is the starting point for a new project README.
+- `index.html` and `assets/` make up the website. There is no build step.
 
 To preview the site, run `python -m http.server` in this folder and open http://localhost:8000.
 

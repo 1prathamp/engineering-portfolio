@@ -12,6 +12,7 @@ for page in [*ROOT.rglob("*.html"), *ROOT.rglob("*.md")]:
     if page.name == "project-readme-template.md":  # its links are examples
         continue
     text = page.read_text(encoding="utf-8")
+    text = re.sub(r"<base [^>]*>", "", text)  # sets where links start, not a link itself
     links = re.findall(r'(?:href|src)="([^"]+)"', text)
     if page.suffix == ".md":
         links += re.findall(r"\]\(([^)\s]+)\)", text)

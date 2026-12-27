@@ -8,7 +8,7 @@ CAD and CFD projects using Fusion 360, OpenFOAM, MATLAB and Python.
 
 | Project | Tools | Status |
 | --- | --- | --- |
-| [Lid-driven cavity](projects/lid-driven-cavity) | OpenFOAM | Planned |
+| [Lid-driven cavity](projects/lid-driven-cavity) | OpenFOAM, Python | Done at Re = 100 |
 | [Flow past a cylinder](projects/cylinder-flow) | OpenFOAM | Planned |
 | [Airfoil lift and drag](projects/airfoil) | Fusion 360, OpenFOAM | Planned |
 

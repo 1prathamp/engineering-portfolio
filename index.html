@@ -7,14 +7,15 @@
 <meta name="description" content="Engineering portfolio of Pratham Patil: internships in aerodynamics research and aircraft maintenance, and engineering projects.">
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/dropdowns.js"></script>
 </head>
 <body>
-<header class="band blue">
-<div class="in">
-<nav aria-label="Main">
+<nav class="band blue bar" aria-label="Main"><div class="in">
 <a href="index.html">Pratham Patil</a>
 <div><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a></div>
-</nav>
+</div></nav>
+<header class="band blue">
+<div class="in">
 <div class="hero home">
 <div class="hero-text">
 <h1>Engineering portfolio</h1>
@@ -28,27 +29,31 @@
 <main>
 <section class="band" id="experience"><div class="in">
 <h2>Experience</h2>
-<ul class="jobs">
-<li>
-<div><h3>Vikram Sarabhai Space Centre (VSSC), ISRO</h3><p class="soft">June 2026 – July 2026<br>Thiruvananthapuram, India</p></div>
-<div class="stack"><h4>Aerodynamics Research Intern</h4>
+<div class="jobs">
+<details name="job">
+<summary><span class="card"><h3>Vikram Sarabhai Space Centre (VSSC), ISRO</h3><span class="role">Aerodynamics Research Intern</span><span class="dates">June 2026 – July 2026</span></span></summary>
+<div class="more">
+<dl><div><dt>Area</dt><dd>Hypersonic aerodynamics: measuring the forces on a model in a shock tunnel</dd></div><div><dt>Location</dt><dd>Thiruvananthapuram, India</dd></div></dl>
 <ul>
 <li>Developed a MATLAB pipeline that measures drag, lift and pitching moment on a free-falling model in a hypersonic shock tunnel. It works from high-speed schlieren video, for test windows of about 2 ms where force balances cannot settle.</li>
 <li>Simulated the model’s free-fall trajectory with ode45 and resized the test mass to increase visible travel 12.6×, turning sub-pixel motion into a trackable signal.</li>
 <li>Built an image-processing tracker (threshold segmentation, sub-pixel centroids) with smoothing-spline differentiation, recovering mean drag within 2.5% on a 33-frame synthetic video with known ground truth.</li>
 <li>Quantified measurement uncertainty (±20–30%) from differentiation noise and limited optical signal, and defined requirements for the real tunnel experiment, including at least 15–20 pixels of model travel.</li>
-</ul></div>
-</li>
-<li>
-<div><h3>IndiGo Aviation Ltd.</h3><p class="soft">July 2025 – August 2025<br>Bengaluru, India</p></div>
-<div class="stack"><h4>Aircraft Maintenance Engineering Intern</h4>
+</ul>
+</div>
+</details>
+<details name="job">
+<summary><span class="card"><h3>IndiGo Aviation Ltd.</h3><span class="role">Aircraft Maintenance Engineering Intern</span><span class="dates">July 2025 – August 2025</span></span></summary>
+<div class="more">
+<dl><div><dt>Area</dt><dd>Airbus A320 maintenance, focusing on B1 mechanical systems</dd></div><div><dt>Location</dt><dd>Bengaluru, India</dd></div></dl>
 <ul>
-<li>Assisted in line checks, C-checks and MRO tasks on the Airbus A320 fleet with India’s largest domestic airline, focusing on B1 mechanical systems.</li>
+<li>Assisted in line checks, C-checks and MRO tasks on the Airbus A320 fleet with India’s largest domestic airline.</li>
 <li>Supported troubleshooting, component replacement and servicing of hydraulics, pneumatics, landing gear and ECS under DGCA guidelines.</li>
 <li>Took part in NDT (ultrasonic and dye penetrant) and structural inspections for corrosion and fatigue, working from AMM, IPC and MEL documentation in AMOS.</li>
-</ul></div>
-</li>
 </ul>
+</div>
+</details>
+</div>
 </div></section>
 <section class="band" id="projects" style="padding-top:0"><div class="in">
 <h2>Projects</h2>

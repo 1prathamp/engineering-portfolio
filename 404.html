@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | Pratham Patil</title>
+<!-- This page can appear at any address, so its links need a fixed starting point. -->
+<base href="/engineering-portfolio/">
+<script>
+// Project pages used to be folders: send projects/name/ to projects/name.html.
+const old = location.pathname.match(/^(.*\/projects\/[^/.]+)\/(?:index\.html)?$/);
+if (old) location.replace(old[1] + '.html' + location.hash);
+</script>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/style.css?v=e0bc9848">
+</head>
+<body>
+<nav class="band blue bar" aria-label="Main"><div class="in">
+<a href="index.html">Pratham Patil</a>
+<div><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a></div>
+</div></nav>
+<main><section class="band"><div class="in">
+<h1>Page not found</h1>
+<p>That page does not exist. All the projects are listed on the <a href="index.html#projects">home page</a>.</p>
+</div></section></main>
+</body>
+</html>

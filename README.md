@@ -4,7 +4,7 @@ My internships and projects, all in one place.
 
 ### 👉 [Visit the website](https://1prathamp.github.io/engineering-portfolio/)
 
-[![Streamlines from the lid-driven cavity project](projects/lid-driven-cavity/images/flow.png)](https://1prathamp.github.io/engineering-portfolio/projects/lid-driven-cavity/)
+[![Streamlines from the lid-driven cavity project](https://raw.githubusercontent.com/1prathamp/lid-driven-cavity/main/images/flow.png)](https://1prathamp.github.io/engineering-portfolio/projects/lid-driven-cavity.html)
 
 ## Projects
 
@@ -13,7 +13,7 @@ Newest first. Each project has its own repository with the code, results and not
 | Project | What it is | Tools | Status | Links |
 | --- | --- | --- | --- | --- |
 | Project 2 | Details to follow | To follow | Working on right now | To follow |
-| Lid-driven cavity | Flow in a box with a sliding lid, checked against published data | OpenFOAM, Python | Completed | [Write-up](https://1prathamp.github.io/engineering-portfolio/projects/lid-driven-cavity/) · [Code](https://github.com/1prathamp/lid-driven-cavity) · [Wiki](https://github.com/1prathamp/lid-driven-cavity/wiki) |
+| Lid-driven cavity | Flow in a box with a sliding lid, checked against published data | OpenFOAM, Python | Completed | [Write-up](https://1prathamp.github.io/engineering-portfolio/projects/lid-driven-cavity.html) · [Code](https://github.com/1prathamp/lid-driven-cavity) · [Wiki](https://github.com/1prathamp/lid-driven-cavity/wiki) |
 
 What might come next is in [project ideas](docs/project-ideas.md).
 
@@ -22,7 +22,7 @@ What might come next is in [project ideas](docs/project-ideas.md).
 Only the website lives here.
 
 - `index.html` is the home page.
-- `projects/` has the web page and pictures for each project.
+- `projects/` has one web page per project. Its pictures and files load from the project's own repository.
 - `assets/` has the styling, scripts and fonts.
 - `docs/` has project ideas, a README template and [how to edit the site](docs/editing-the-site.md).
 

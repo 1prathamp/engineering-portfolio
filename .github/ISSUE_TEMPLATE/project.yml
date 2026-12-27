@@ -1,0 +1,34 @@
+name: New project
+description: Plan a portfolio project before starting it
+title: "Project: "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What do you want to find out?
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Check
+      description: Which published data, theory or test will the result be compared with?
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: Tools
+      placeholder: OpenFOAM, Python
+  - type: checkboxes
+    id: steps
+    attributes:
+      label: Steps
+      options:
+        - label: Set up the model or case
+        - label: Run it and collect the results
+        - label: Compare with the check
+        - label: Test whether a finer mesh or smaller step changes the answer
+        - label: Write the README and web page
+        - label: Add it to the top of the project list

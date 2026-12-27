@@ -16,7 +16,7 @@ CAD and CFD projects using Fusion 360, OpenFOAM, MATLAB and Python.
 
 - `projects/` has one folder per project, with its files, pictures and a README.
 - `projects/_template/` is the starting point for a new project.
-- `index.html` and `assets/` make up the website. There is no build step.
+- `index.html` and `assets/` make up the website. There is no build step. Each project page carries the full write-up and shows the project's files, so visitors do not need this repository.
 
 To preview the site, run `python -m http.server` in this folder and open http://localhost:8000.
 

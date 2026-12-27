@@ -53,6 +53,9 @@ nav div{display:flex;gap:24px}
 .controls button[aria-pressed=true]{background:#fff;color:#1b2a80}
 .viewer figcaption{margin-top:12px;text-align:center;font-size:15px}
 
+.plot{margin:0}
+.plot img{display:block;border-radius:4px}
+
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0}
 .facts dt{color:var(--soft);font-size:15px}
 .facts dd{margin:0;font:600 clamp(22px,2.4vw,30px)/1.2 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}

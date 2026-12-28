@@ -12,6 +12,7 @@ Newest first. Each project has its own repository with the code, results and not
 
 | Project | What it is | Tools | Status | Links |
 | --- | --- | --- | --- | --- |
+| Friction in a pipe | Water flowing through two pipes, checked against our own lab and published data | OpenFOAM, Python | Completed | [Write-up](https://1prathamp.github.io/engineering-portfolio/projects/pipe-flow-friction.html) · [Code](https://github.com/1prathamp/pipe-flow-friction) · [Wiki](https://github.com/1prathamp/pipe-flow-friction/wiki) |
 | Vortex shedding behind cylinders | Water flowing past a cylinder, checked against our own water tunnel and published data | OpenFOAM, Python | Completed | [Write-up](https://1prathamp.github.io/engineering-portfolio/projects/cylinder-vortex-shedding.html) · [Code](https://github.com/1prathamp/cylinder-vortex-shedding) · [Wiki](https://github.com/1prathamp/cylinder-vortex-shedding/wiki) |
 | Lid-driven cavity | Flow in a box with a sliding lid, checked against published data | OpenFOAM, Python | Completed | [Write-up](https://1prathamp.github.io/engineering-portfolio/projects/lid-driven-cavity.html) · [Code](https://github.com/1prathamp/lid-driven-cavity) · [Wiki](https://github.com/1prathamp/lid-driven-cavity/wiki) |
 

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Friction in a pipe | Pratham Patil</title>
+<meta name="description" content="Friction in two pipes, simulated in OpenFOAM and compared with lab measurements and published data.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=4c83a74c">
+<script type="module" src="../assets/dropdowns.js?v=804dfd45"></script>
+<script type="module" src="../assets/files.js?v=a174c289"></script>
+</head>
+<body data-files="https://raw.githubusercontent.com/1prathamp/pipe-flow-friction/main/">
+<nav class="band blue bar" aria-label="Main"><div class="in">
+<a href="../index.html">Pratham Patil</a>
+<div><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a></div>
+</div></nav>
+<header class="band blue">
+<div class="in">
+<div class="hero">
+<div class="hero-text">
+<h1>Friction in a pipe</h1>
+<p><span class="tag">Completed</span></p>
+<p>Water flowing from a tank through a pipe, simulated in OpenFOAM and compared with published data and with my lab team’s own measurements.</p>
+<div class="jump"><a href="https://github.com/1prathamp/pipe-flow-friction">View on GitHub</a><a href="#files">See the files here</a></div>
+</div>
+<figure class="plot"><img src="https://raw.githubusercontent.com/1prathamp/pipe-flow-friction/main/images/friction.png" width="1440" height="800" alt="Friction factors for two pipes. In the 3/8 inch pipe the OpenFOAM points sit next to our lab points, well above the textbook. In the 1/4 inch pipe the lab points sit near the textbook and the OpenFOAM points are higher."></figure>
+</div>
+</div>
+</header>
+<main>
+<section class="band"><div class="in">
+<dl class="facts">
+<div><dt>Reynolds numbers</dt><dd>907 to 8769</dd></div>
+<div><dt>Above our 3/8 inch pipe measurements</dt><dd class="key">1% to 3%</dd></div>
+<div><dt>Laminar runs, from published formula</dt><dd>1.0% to 2.4%</dd></div>
+<div><dt>Solver</dt><dd>OpenFOAM 14</dd></div>
+</dl>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in">
+<div class="split"><h2>Question</h2><div class="stack">
+<p>The friction factor says how hard a pipe resists the flow. In a fluid mechanics lab at Purdue, my team measured it for two pipes. The 1/4 inch pipe landed within 6% of the textbook, but the 3/8 inch pipe read 28% to 49% too high. Why?</p>
+<p>The lab’s formula treats the whole height of the water in the tank as friction. But some of that height goes into getting still water moving, and some into the stretch near the inlet, where the friction is higher. So I worked out the simulated friction factor both ways: the lab’s way, and from the wall friction alone.</p>
+</div></div>
+<div class="split"><h2>Setup</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+<tr><td data-label="Setting">Diameter and average speed</td><td data-label="Value">Both 1</td><td data-label="Why">The friction factor depends only on the Reynolds number and the pipe’s length in diameters</td></tr>
+<tr><td data-label="Setting">Pipe length</td><td data-label="Value">168.5 or 127.7 diameters</td><td data-label="Why">The real lengths of our two pipes, so the stretch near the inlet is included</td></tr>
+<tr><td data-label="Setting">Shape</td><td data-label="Value">A 5 degree slice</td><td data-label="Why">The pipe is round, so one slice is enough</td></tr>
+<tr><td data-label="Setting">Re 907</td><td data-label="Value">Laminar</td><td data-label="Why">Below about 2300, where pipe flow normally stays laminar</td></tr>
+<tr><td data-label="Setting">Re 1767</td><td data-label="Value">Laminar, and turbulent as a test</td><td data-label="Why">It should be laminar, but our notes disagree on what the dye did</td></tr>
+<tr><td data-label="Setting">Re 3633</td><td data-label="Value">Laminar and turbulent</td><td data-label="Why">It is in between, and neither run can show the flow changing from one to the other</td></tr>
+<tr><td data-label="Setting">Re 5234, 5943 and 8769</td><td data-label="Value">k-omega SST turbulence model</td><td data-label="Why">It can be used right up to the wall</td></tr>
+<tr><td data-label="Setting">Mesh</td><td data-label="Value">32,000 cells, very thin at the wall</td><td data-label="Why">Checked against a coarser and a finer mesh</td></tr>
+<tr><td data-label="Setting">Inlet</td><td data-label="Value">Same speed everywhere, 5% turbulence</td><td data-label="Why">The 5% is a guess. We did not measure it</td></tr>
+</table></div>
+</div></div>
+<div class="split"><h2>Compared with our lab</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/pipe-flow-friction/main/images/friction.png" width="1440" height="800" alt="The same chart, with bars on the lab points that show the lowest and highest of three tries."></figure>
+<div class="wide"><table class="cards">
+<tr><th>Pipe</th><th>Re</th><th>Lab</th><th>Lab vs textbook</th><th>OpenFOAM, lab’s way</th><th>OpenFOAM vs lab</th></tr>
+<tr><td data-label="Pipe">3/8 in</td><td data-label="Re">1767</td><td data-label="Lab">0.0538</td><td data-label="Lab vs textbook">+48.6%</td><td data-label="OpenFOAM, lab’s way">0.0543 laminar</td><td data-label="OpenFOAM vs lab">+1.0%</td></tr>
+<tr><td data-label="Pipe">3/8 in</td><td data-label="Re">5943</td><td data-label="Lab">0.0476</td><td data-label="Lab vs textbook">+32.2%</td><td data-label="OpenFOAM, lab’s way">0.0481 turbulent</td><td data-label="OpenFOAM vs lab">+1.1%</td></tr>
+<tr><td data-label="Pipe">3/8 in</td><td data-label="Re">8769</td><td data-label="Lab">0.0418</td><td data-label="Lab vs textbook">+28.0%</td><td data-label="OpenFOAM, lab’s way">0.0431 turbulent</td><td data-label="OpenFOAM vs lab">+3.0%</td></tr>
+<tr><td data-label="Pipe">1/4 in</td><td data-label="Re">907</td><td data-label="Lab">0.0689</td><td data-label="Lab vs textbook">−2.4%</td><td data-label="OpenFOAM, lab’s way">0.0845 laminar</td><td data-label="OpenFOAM vs lab">+22.6%</td></tr>
+<tr><td data-label="Pipe">1/4 in</td><td data-label="Re">3633</td><td data-label="Lab">0.0419</td><td data-label="Lab vs textbook">+3.0%</td><td data-label="OpenFOAM, lab’s way">0.0310 laminar, 0.0541 turbulent</td><td data-label="OpenFOAM vs lab">−26.0%, +29.2%</td></tr>
+<tr><td data-label="Pipe">1/4 in</td><td data-label="Re">5234</td><td data-label="Lab">0.0393</td><td data-label="Lab vs textbook">+5.7%</td><td data-label="OpenFOAM, lab’s way">0.0478 turbulent</td><td data-label="OpenFOAM vs lab">+21.5%</td></tr>
+</table></div>
+<p>The formula explains the 3/8 inch pipe. Worked out the lab’s way, the simulation lands within 3% of all three measurements.</p>
+<p>The 1/4 inch pipe should have read well above the textbook too. It did not, so its good match looks like something else cancelling the formula’s error. The pipe may have been about 5% wider than 1/4 inch, or the water height may have been slightly off. Neither has been tested.</p>
+<p>At Re = 3633 our measurement falls between the laminar and turbulent runs. That fits what we saw: the dye was smooth at the start of the pipe and broke up further along. At Re = 1767 our notes disagree on what the dye did. The laminar run fits far better there, but the turbulence model reads too high at that Reynolds number to settle it.</p>
+<div><details name="file" data-file="results/comparison.csv"><summary>results/comparison.csv <span>every run, with all the meshes</span></summary></details></div>
+</div></div>
+<div class="split"><h2>What the flow does</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/pipe-flow-friction/main/images/speed.png" width="1600" height="672" alt="Two charts of speed. Laminar flow keeps speeding up along the middle of the pipe until it reaches twice the average. Turbulent flow settles within about 50 diameters at about 1.3 times the average, and is flatter from the middle to the wall."></figure>
+<p>The laminar flow is still settling most of the way down the pipe. The turbulent flow settles within about 50 diameters and is much flatter across the pipe.</p>
+</div></div>
+<div class="split"><h2>Compared with published data</h2><div class="stack">
+<p>The laminar runs are 1.0% to 2.4% above Shah’s published formula, which includes the inlet and is good to about 2.4%.</p>
+<p>The turbulent wall friction is 5% to 15% above the textbook, and worse at lower Reynolds numbers. To find out if that was my setup, I solved the same turbulence model again without OpenFOAM. The two agree within 0.8%, so the gap comes from the model itself. It also makes the turbulent matches with our 3/8 inch pipe a bit flattering: with the textbook’s wall friction they would be about 5.5% and 0.5% below our measurements.</p>
+<div><details name="file" data-file="check_model.py"><summary>check_model.py <span>the turbulence model solved without OpenFOAM</span></summary></details>
+<details name="file" data-file="results/model-check.csv"><summary>results/model-check.csv <span>what it found</span></summary></details></div>
+</div></div>
+<div class="split"><h2>Runs that went wrong</h2><div class="stack">
+<p><b>The run that never stopped.</b> My stopping rule watched the sideways speed, which is zero, so its error is only rounding noise and never shrinks. I made it watch the pressure instead.</p>
+<p><b>The mesh that looked perfect.</b> My first mesh was too thick at the wall. At Re = 8769 it was 0.5% below the textbook, but only by luck: a finer mesh kept moving the answer up. I used thinner cells at the wall and ran everything again.</p>
+<p><b>The runs that stopped too early.</b> On the finer mesh, <code>compare.py</code> caught a run still drifting by 0.15%. I made the stopping rule stricter and ran everything once more.</p>
+<div><details name="file" data-file="results/comparison-first-mesh.csv"><summary>results/comparison-first-mesh.csv <span>the numbers from the first mesh</span></summary></details></div>
+</div></div>
+<div class="split"><h2>What I learned</h2><div class="stack">
+<p>A good match can be wrong. It happened twice here: once in the lab with the 1/4 inch pipe, and once with my first mesh. Both only showed up because I had a second thing to compare with.</p>
+<p>Not tested: a 3D run that can show the flow turning turbulent, a sharp edge where the pipe leaves the tank, and a slightly wider 1/4 inch pipe.</p>
+</div></div>
+<div class="split" id="files"><h2>Files</h2><div class="stack files">
+<p>Open a file to read it here or download it.</p>
+<div><h3>Case setup</h3>
+<details name="file" data-file="system/blockMeshDict"><summary>system/blockMeshDict <span>pipe slice and mesh</span></summary></details>
+<details name="file" data-file="constant/physicalProperties"><summary>constant/physicalProperties <span>viscosity, set from the Reynolds number</span></summary></details>
+<details name="file" data-file="constant/momentumTransport"><summary>constant/momentumTransport <span>laminar or turbulent</span></summary></details>
+<details name="file" data-file="0/U"><summary>0/U <span>starting and wall velocities</span></summary></details>
+<details name="file" data-file="0/p"><summary>0/p <span>starting and wall pressures</span></summary></details>
+<details name="file" data-file="0/k"><summary>0/k <span>strength of the turbulence</span></summary></details>
+<details name="file" data-file="0/omega"><summary>0/omega <span>how fast the turbulence dies</span></summary></details>
+<details name="file" data-file="0/nut"><summary>0/nut <span>extra viscosity from the turbulence</span></summary></details>
+<details name="file" data-file="system/controlDict"><summary>system/controlDict <span>solver, steps and output</span></summary></details>
+<details name="file" data-file="system/fvSchemes"><summary>system/fvSchemes <span>discretisation schemes</span></summary></details>
+<details name="file" data-file="system/fvSolution"><summary>system/fvSolution <span>equation solvers and stopping rule</span></summary></details>
+</div>
+<div><h3>Runs, comparison and plots</h3>
+<details name="file" data-file="run.sh"><summary>run.sh <span>runs one simulation</span></summary></details>
+<details name="file" data-file="run_all.sh"><summary>run_all.sh <span>runs all eleven simulations</span></summary></details>
+<details name="file" data-file="compare.py"><summary>compare.py <span>works out the friction factors and differences</span></summary></details>
+<details name="file" data-file="plot_friction.py"><summary>plot_friction.py <span>draws the friction chart</span></summary></details>
+<details name="file" data-file="plot_speed.py"><summary>plot_speed.py <span>draws the speed charts</span></summary></details>
+<details name="file" data-file="reference/lab-measurements.csv"><summary>reference/lab-measurements.csv <span>our lab values</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>Credits</h2><div class="stack">
+<p>The lab measurements were made by our lab team: Benton Struchtemeyer, Karna Gajjar, Ian Ristad, Shabkaad Ahmed and me. The simulations and this comparison are my own follow-up.</p>
+</div></div>
+<div class="split"><h2>Reference</h2><div class="stack">
+<p>R. K. Shah, “A correlation for laminar hydrodynamic entry length solutions for circular and noncircular ducts”, <i>Journal of Fluids Engineering</i> 100, 177–179 (1978).</p>
+<p>The textbook values are 64 / Re for laminar flow and Blasius’s 0.316 / Re<sup>0.25</sup> for turbulent flow in smooth pipes.</p>
+</div></div>
+</div></section>
+</main>
+<footer class="band"><div class="in">The project files are in <a href="https://github.com/1prathamp/pipe-flow-friction">their own repository</a>. The source for this site is on <a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a>, under the <a href="https://github.com/1prathamp/engineering-portfolio/blob/main/LICENSE">MIT License</a>.</div></footer>
+</body>
+</html>

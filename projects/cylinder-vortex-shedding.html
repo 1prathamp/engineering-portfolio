@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vortex shedding behind cylinders | Pratham Patil</title>
+<meta name="description" content="Vortex shedding behind cylinders, simulated in OpenFOAM and compared with water tunnel measurements and published data.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=4c83a74c">
+<script type="module" src="../assets/dropdowns.js?v=804dfd45"></script>
+<script type="module" src="../assets/files.js?v=a174c289"></script>
+</head>
+<body data-files="https://raw.githubusercontent.com/1prathamp/cylinder-vortex-shedding/main/">
+<nav class="band blue bar" aria-label="Main"><div class="in">
+<a href="../index.html">Pratham Patil</a>
+<div><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a></div>
+</div></nav>
+<header class="band blue">
+<div class="in">
+<div class="hero">
+<div class="hero-text">
+<h1>Vortex shedding behind cylinders</h1>
+<p><span class="tag">Completed</span></p>
+<p>Water flowing past a cylinder, simulated in OpenFOAM and compared with published data and with my lab team’s own water tunnel measurements.</p>
+<div class="jump"><a href="https://github.com/1prathamp/cylinder-vortex-shedding">View on GitHub</a><a href="#files">See the files here</a></div>
+</div>
+<figure class="plot street"><img src="https://raw.githubusercontent.com/1prathamp/cylinder-vortex-shedding/main/images/wake.png" width="1440" height="1440" alt="Simulated wakes at Reynolds numbers 202 and 444. Vortices that spin in opposite directions, shown in red and blue, alternate behind the cylinder."></figure>
+</div>
+</div>
+</header>
+<main>
+<section class="band"><div class="in">
+<dl class="facts">
+<div><dt>Reynolds numbers</dt><dd>26.8 to 444</dd></div>
+<div><dt>Difference from published fit at Re = 100</dt><dd class="key">0.1%</dd></div>
+<div><dt>Above our water tunnel</dt><dd>10% to 51%</dd></div>
+<div><dt>Solver</dt><dd>OpenFOAM 14</dd></div>
+</dl>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in">
+<div class="split"><h2>Question</h2><div class="stack">
+<p>A cylinder in a flow sheds vortices from one side and then the other. The Strouhal number, St = f D / U, is how often that happens, scaled by the diameter D and the flow speed U.</p>
+<p>In a fluid mechanics lab at Purdue, my team counted dye vortices in a water tunnel to measure it. Does a simulation at the same Reynolds numbers give the same answer, and if not, which one is off?</p>
+</div></div>
+<div class="split"><h2>Setup</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+<tr><td data-label="Setting">Diameter and flow speed</td><td data-label="Value">Both 1</td><td data-label="Why">The Strouhal number depends only on the Reynolds number, so one mesh covers every cylinder</td></tr>
+<tr><td data-label="Setting">Kinematic viscosity, ν</td><td data-label="Value">1 / Re</td><td data-label="Why">Sets the Reynolds number, Re = U D / ν</td></tr>
+<tr><td data-label="Setting">Reynolds numbers</td><td data-label="Value">26.8, 51.3, 202, 309, 402 and 444</td><td data-label="Why">The conditions from our lab</td></tr>
+<tr><td data-label="Setting">Extra Reynolds number</td><td data-label="Value">100</td><td data-label="Why">The flow there is laminar and 2D, so it is a fair test against published data</td></tr>
+<tr><td data-label="Setting">Flow model</td><td data-label="Value">Laminar, 2D</td><td data-label="Why">No turbulence model, and no 3D motion</td></tr>
+<tr><td data-label="Setting">Box</td><td data-label="Value">20 D upstream, 30 D downstream, 20 D to each side</td><td data-label="Why">Keeps the edges far from the cylinder, which blocks 2.5% of the width</td></tr>
+<tr><td data-label="Setting">Mesh</td><td data-label="Value">26,800 cells, 160 around the cylinder</td><td data-label="Why">Checked against a coarser and a finer mesh</td></tr>
+<tr><td data-label="Setting">Time</td><td data-label="Value">200 time units of D / U, in steps of 0.01</td><td data-label="Why">The Courant number stays below 1. Re = 51.3 runs to 600 because its shedding grows slowly</td></tr>
+<tr><td data-label="Setting">Start</td><td data-label="Value">The cylinder spins for the first 2 time units</td><td data-label="Why">A perfectly symmetric start can take very long to begin shedding</td></tr>
+</table></div>
+</div></div>
+<div class="split"><h2>What the flow does</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/cylinder-vortex-shedding/main/images/wake.png" width="1440" height="1440" alt="Vorticity behind the cylinder at four Reynolds numbers. The wake is steady at 26.8, waves slowly at 51.3, and is a street of separate vortices at 202 and 444."></figure>
+<p>Red turns anticlockwise and blue turns clockwise. At Re = 26.8 the wake is steady. At 51.3 it sheds slowly, and by 202 it is a clear street of alternating vortices.</p>
+<p>The Strouhal number comes from the lift force, which goes up and down once for each pair of vortices. <code>compare.py</code> averages the time between cycles over the last 40% of each run.</p>
+</div></div>
+<div class="split"><h2>Compared with the tunnel and published data</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/cylinder-vortex-shedding/main/images/strouhal.png" width="1280" height="768" alt="Chart of Strouhal number against Reynolds number. The OpenFOAM points follow the published curve and sit slightly above it past Re = 260. The four water tunnel points are lower, the last one by far."></figure>
+<div class="wide"><table class="cards">
+<tr><th>Re</th><th>OpenFOAM</th><th>Published fit</th><th>OpenFOAM vs fit</th><th>Water tunnel</th><th>OpenFOAM vs tunnel</th></tr>
+<tr><td data-label="Re">26.8</td><td data-label="OpenFOAM">Steady</td><td data-label="Published fit">Steady below about 40</td><td data-label="OpenFOAM vs fit">Agrees</td><td data-label="Water tunnel">Not compared</td><td data-label="OpenFOAM vs tunnel">–</td></tr>
+<tr><td data-label="Re">51.3</td><td data-label="OpenFOAM">0.1264</td><td data-label="Published fit">0.1244</td><td data-label="OpenFOAM vs fit">+1.6%</td><td data-label="Water tunnel">Not compared</td><td data-label="OpenFOAM vs tunnel">–</td></tr>
+<tr><td data-label="Re">100</td><td data-label="OpenFOAM">0.1646</td><td data-label="Published fit">0.1647</td><td data-label="OpenFOAM vs fit">−0.1%</td><td data-label="Water tunnel">Not a lab condition</td><td data-label="OpenFOAM vs tunnel">–</td></tr>
+<tr><td data-label="Re">202</td><td data-label="OpenFOAM">0.1947</td><td data-label="Published fit">No fit from 180 to 260</td><td data-label="OpenFOAM vs fit">–</td><td data-label="Water tunnel">0.1739</td><td data-label="OpenFOAM vs tunnel">+11.9%</td></tr>
+<tr><td data-label="Re">309</td><td data-label="OpenFOAM">0.2093</td><td data-label="Published fit">0.2035</td><td data-label="OpenFOAM vs fit">+2.8%</td><td data-label="Water tunnel">0.1846</td><td data-label="OpenFOAM vs tunnel">+13.4%</td></tr>
+<tr><td data-label="Re">402</td><td data-label="OpenFOAM">0.2169</td><td data-label="Published fit">0.2060</td><td data-label="OpenFOAM vs fit">+5.3%</td><td data-label="Water tunnel">0.1963</td><td data-label="OpenFOAM vs tunnel">+10.5%</td></tr>
+<tr><td data-label="Re">444</td><td data-label="OpenFOAM">0.2196</td><td data-label="Published fit">0.2068</td><td data-label="OpenFOAM vs fit">+6.2%</td><td data-label="Water tunnel">0.1457</td><td data-label="OpenFOAM vs tunnel">+50.7%</td></tr>
+</table></div>
+<p>The mesh does not explain the gap to the published fit. At Re = 444, the hardest case, a mesh with 60,300 cells gives a value 0.9% above the one used here.</p>
+<p>The simulation drifts further above the fit as the Reynolds number rises. Real wakes become three-dimensional somewhere between 180 and 260, and a 2D simulation cannot do that. That is the likely reason, but it has not been tested with a 3D run.</p>
+<p>All four tunnel measurements are below the simulation. We counted whole vortices, so each count is only good to about one vortex. The bars in the chart show that limit alone, and it covers the gap at only one of the four points.</p>
+<div><details name="file" data-file="results/comparison.csv"><summary>results/comparison.csv <span>every run, with all three meshes at Re = 444</span></summary></details></div>
+</div></div>
+<div class="split"><h2>The odd point at Re = 444</h2><div class="stack">
+<p>The simulation and the published fit both say about 0.21 to 0.22, and we measured 0.146. The repeat counts agreed closely and we rechecked them, so I take the count as right. The cause is still open.</p>
+<p>The water may have been slower than we thought, since we measured its speed separately from the counting. The dye tube, which sat close to the cylinder, may have disturbed the flow. Neither has been tested, so the point stays in the chart as we measured it.</p>
+</div></div>
+<div class="split"><h2>What I learned</h2><div class="stack">
+<p>Two references are much better than one. With only the tunnel data, the 51% gap could have been the simulation’s fault. The published fit is within 6.2% of the simulation there, so the simulation is unlikely to be the main cause.</p>
+<p>Not tested: a 3D run, a wider box, and the effect of the tunnel’s walls or the dye tube.</p>
+</div></div>
+<div class="split" id="files"><h2>Files</h2><div class="stack files">
+<p>Open a file to read it here or download it.</p>
+<div><h3>Case setup</h3>
+<details name="file" data-file="system/blockMeshDict"><summary>system/blockMeshDict <span>box, cylinder and mesh</span></summary></details>
+<details name="file" data-file="constant/physicalProperties"><summary>constant/physicalProperties <span>viscosity, set from the Reynolds number</span></summary></details>
+<details name="file" data-file="constant/momentumTransport"><summary>constant/momentumTransport <span>laminar flow model</span></summary></details>
+<details name="file" data-file="0/U"><summary>0/U <span>starting and wall velocities</span></summary></details>
+<details name="file" data-file="0/p"><summary>0/p <span>starting and wall pressures</span></summary></details>
+<details name="file" data-file="system/controlDict"><summary>system/controlDict <span>solver, time and lift force output</span></summary></details>
+<details name="file" data-file="system/fvSchemes"><summary>system/fvSchemes <span>discretisation schemes</span></summary></details>
+<details name="file" data-file="system/fvSolution"><summary>system/fvSolution <span>equation solvers</span></summary></details>
+<details name="file" data-file="system/decomposeParDict"><summary>system/decomposeParDict <span>splits a run across processor cores</span></summary></details>
+</div>
+<div><h3>Runs, comparison and plots</h3>
+<details name="file" data-file="run.sh"><summary>run.sh <span>runs one Reynolds number</span></summary></details>
+<details name="file" data-file="run_all.sh"><summary>run_all.sh <span>runs all nine simulations</span></summary></details>
+<details name="file" data-file="compare.py"><summary>compare.py <span>works out the Strouhal numbers and differences</span></summary></details>
+<details name="file" data-file="plot_strouhal.py"><summary>plot_strouhal.py <span>draws the Strouhal number chart</span></summary></details>
+<details name="file" data-file="plot_wake.py"><summary>plot_wake.py <span>draws the four wakes</span></summary></details>
+<details name="file" data-file="reference/lab-measurements.csv"><summary>reference/lab-measurements.csv <span>our water tunnel values</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>Credits</h2><div class="stack">
+<p>The water tunnel measurements were made by our lab team: Benton Struchtemeyer, Karna Gajjar, Ian Ristad, Shabkaad Ahmed and me. The simulations and this comparison are my own follow-up.</p>
+</div></div>
+<div class="split"><h2>Reference</h2><div class="stack">
+<p>C. H. K. Williamson and G. L. Brown, “A series in 1/√Re to represent the Strouhal-Reynolds number relationship of the cylinder wake”, <i>Journal of Fluids and Structures</i> 12, 1073–1085 (1998).</p>
+<p>The two fits, for Re from 40 to 180 and from 260 to 1200, are as quoted in our course material.</p>
+</div></div>
+</div></section>
+</main>
+<footer class="band"><div class="in">The project files are in <a href="https://github.com/1prathamp/cylinder-vortex-shedding">their own repository</a>. The source for this site is on <a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a>, under the <a href="https://github.com/1prathamp/engineering-portfolio/blob/main/LICENSE">MIT License</a>.</div></footer>
+</body>
+</html>

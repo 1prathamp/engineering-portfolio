@@ -45,6 +45,9 @@ nav .in>div{display:flex;gap:24px}
 
 .plot{margin:0}
 .plot img{display:block;border-radius:4px}
+/* the cylinder page's top picture: only the Re = 202 and 444 wakes, cut from the 1440 px wide wake.png */
+.street{overflow:hidden;border-radius:4px;aspect-ratio:1051/679}
+.street img{max-width:none;width:calc(100%*1440/1051);margin:calc(-100%*683/1051) 0 0 calc(-100%*155/1051)}
 
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0}
 .facts dt{color:var(--soft);font-size:15px}
@@ -143,6 +146,9 @@ details>a{display:inline-block;padding-block:10px}
   .cards td{display:block;padding:0;border:0}
   .cards td:first-child{font-weight:600;font-size:17px}
   .cards td+td::before{content:attr(data-label) ": ";color:var(--soft)}
+
+  /* a detailed picture scrolls sideways, so its labels stay readable */
+  .plot.wide img{max-width:none;width:640px}
 
   /* the two charts go one above the other, so their labels stay readable */
   .whole{display:none}

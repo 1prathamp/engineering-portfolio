@@ -12,7 +12,7 @@ Newest first. Each project has its own repository with the code, results and not
 
 | Project | What it is | Tools | Status | Links |
 | --- | --- | --- | --- | --- |
-| Project 2 | Details to follow | To follow | Working on right now | To follow |
+| Vortex shedding behind cylinders | Water flowing past a cylinder, checked against our own water tunnel and published data | OpenFOAM, Python | Completed | [Write-up](https://1prathamp.github.io/engineering-portfolio/projects/cylinder-vortex-shedding.html) · [Code](https://github.com/1prathamp/cylinder-vortex-shedding) · [Wiki](https://github.com/1prathamp/cylinder-vortex-shedding/wiki) |
 | Lid-driven cavity | Flow in a box with a sliding lid, checked against published data | OpenFOAM, Python | Completed | [Write-up](https://1prathamp.github.io/engineering-portfolio/projects/lid-driven-cavity.html) · [Code](https://github.com/1prathamp/lid-driven-cavity) · [Wiki](https://github.com/1prathamp/lid-driven-cavity/wiki) |
 
 What might come next is in [project ideas](docs/project-ideas.md).

@@ -91,6 +91,15 @@ summary span{color:var(--soft);font-weight:400}
 details>a{display:inline-block;padding-block:10px}
 .file{max-height:440px;overflow:auto;padding:14px 16px;border:1px solid var(--rule);border-radius:4px}
 
+/* the 3D model on the NACA 4412 wing page */
+.viewer{position:relative;margin:0}
+.viewer img{display:block;border-radius:4px}
+.viewer canvas{display:block;width:100%;height:clamp(300px,34vw,420px);border:1px solid var(--rule);border-radius:4px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.viewer canvas:active{cursor:grabbing}
+.viewer div{position:absolute;top:8px;right:8px;display:flex;gap:6px}
+.viewer button{min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);font:600 16px/1 Barlow,"Segoe UI",Arial,sans-serif;cursor:pointer}
+.viewer figcaption{margin-top:8px;color:var(--soft);font-size:15px}
+
 /* Home page: hero, experience and project list */
 .hero.home{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .art{margin:0;justify-self:end;width:min(100%,400px)}

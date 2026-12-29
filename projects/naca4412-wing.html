@@ -6,9 +6,10 @@
 <title>NACA 4412 wing in 3D | Pratham Patil</title>
 <meta name="description" content="Air flowing over a 3D wing with the NACA 4412 shape, modeled in Fusion, simulated in OpenFOAM and compared with the 2D airfoil and with wing theory.">
 <link rel="icon" href="../assets/icon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=aed7b36c">
+<link rel="stylesheet" href="../assets/style.css?v=572c4f29">
 <script type="module" src="../assets/dropdowns.js?v=804dfd45"></script>
 <script type="module" src="../assets/files.js?v=a174c289"></script>
+<script type="module" src="../assets/wing-viewer.js?v=bc1394ed"></script>
 </head>
 <body data-files="https://raw.githubusercontent.com/1prathamp/naca4412-wing/main/">
 <nav class="band blue bar" aria-label="Main"><div class="in">
@@ -43,7 +44,9 @@
 <p>What does that do to the lift, the drag and the stall?</p>
 </div></div>
 <div class="split"><h2>Setup</h2><div class="stack">
-<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/naca4412-wing/main/images/wing.png" width="1600" height="800" alt="The wing in Fusion, a long straight wing with flat tips."></figure>
+<figure class="viewer" data-stl="geometry/wing.stl"><img src="https://raw.githubusercontent.com/1prathamp/naca4412-wing/main/images/wing.png" width="1600" height="800" alt="The wing in Fusion, a long straight wing with flat tips.">
+<figcaption hidden>The wing from Fusion. Drag to turn it. Pinch to zoom, or click it and scroll. Two fingers, or shift and drag, slide it. <a href="https://github.com/1prathamp/naca4412-wing/blob/main/geometry/wing.stl">Get the STL file</a></figcaption>
+</figure>
 <div class="wide"><table class="cards">
 <tr><th>Setting</th><th>Value</th><th>Why</th></tr>
 <tr><td data-label="Setting">Wing</td><td data-label="Value">6 chords from tip to tip, straight, flat tips</td><td data-label="Why">Simple, and long enough to have a calm middle</td></tr>

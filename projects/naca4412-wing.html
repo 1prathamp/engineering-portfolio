@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NACA 4412 wing in 3D | Pratham Patil</title>
+<meta name="description" content="Air flowing over a 3D wing with the NACA 4412 shape, modeled in Fusion, simulated in OpenFOAM and compared with the 2D airfoil and with wing theory.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=aed7b36c">
+<script type="module" src="../assets/dropdowns.js?v=804dfd45"></script>
+<script type="module" src="../assets/files.js?v=a174c289"></script>
+</head>
+<body data-files="https://raw.githubusercontent.com/1prathamp/naca4412-wing/main/">
+<nav class="band blue bar" aria-label="Main"><div class="in">
+<a href="../index.html">Pratham Patil</a>
+<div><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="https://github.com/1prathamp" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="../assets/icons.svg#github"/></svg></a><a href="https://www.linkedin.com/in/1prathamp/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../assets/icons.svg#linkedin"/></svg></a></div>
+</div></nav>
+<header class="band blue">
+<div class="in">
+<div class="hero">
+<div class="hero-text">
+<h1>NACA 4412 wing in 3D</h1>
+<p><span class="tag">Completed</span></p>
+<p>Air flowing over a wing modeled in Fusion and simulated in OpenFOAM, to see what the wingtips change compared with the 2D airfoil.</p>
+<div class="jump"><a href="https://github.com/1prathamp/naca4412-wing">View on GitHub</a><a href="#files">See the files here</a></div>
+</div>
+<figure class="plot"><img src="https://raw.githubusercontent.com/1prathamp/naca4412-wing/main/images/span.png" width="1280" height="768" alt="Lift from the middle of the wing to the tip. The 3D wing starts at about 1.47 and falls to 0.89 near the tip, then rises to 1.05 in the last strip. Prandtl’s theory is a little higher and falls to zero at the tip. The 2D airfoil is a flat line at 1.71."></figure>
+</div>
+</div>
+</header>
+<main>
+<section class="band"><div class="in">
+<dl class="facts">
+<div><dt>Lift compared with the 2D airfoil</dt><dd class="key">23% less</dd></div>
+<div><dt>Lift compared with Prandtl’s theory</dt><dd>2% less</dd></div>
+<div><dt>Mesh</dt><dd>4.7 million cells</dd></div>
+<div><dt>Solver</dt><dd>OpenFOAM 14</dd></div>
+</dl>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in">
+<div class="split"><h2>Question</h2><div class="stack">
+<p>In my <a href="naca4412-stall.html">2D project</a>, the airfoil goes on forever and has no tips. A real wing does have tips, and air sneaks around them from the bottom to the top.</p>
+<p>What does that do to the lift, the drag and the stall?</p>
+</div></div>
+<div class="split"><h2>Setup</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/naca4412-wing/main/images/wing.png" width="1600" height="800" alt="The wing in Fusion, a long straight wing with flat tips."></figure>
+<div class="wide"><table class="cards">
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+<tr><td data-label="Setting">Wing</td><td data-label="Value">6 chords from tip to tip, straight, flat tips</td><td data-label="Why">Simple, and long enough to have a calm middle</td></tr>
+<tr><td data-label="Setting">Shape</td><td data-label="Value">Same points as NASA’s 2D mesh</td><td data-label="Why">So 2D and 3D have the same airfoil</td></tr>
+<tr><td data-label="Setting">Angle of attack</td><td data-label="Value">13.87 degrees</td><td data-label="Why">Same as the 2D project</td></tr>
+<tr><td data-label="Setting">Reynolds number</td><td data-label="Value">1.52 million</td><td data-label="Why">Same as the 2D project</td></tr>
+<tr><td data-label="Setting">Turbulence model</td><td data-label="Value">Spalart-Allmaras</td><td data-label="Why">One of the two from the 2D project</td></tr>
+<tr><td data-label="Setting">Mesh</td><td data-label="Value">4.7 million cells, made around the Fusion model</td><td data-label="Why">Only half the wing, with a mirror in the middle</td></tr>
+</table></div>
+</div></div>
+<div class="split"><h2>Lift, drag and stall</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>At 13.87 degrees</th><th>Lift</th><th>Drag</th><th>Air lets go of the top at</th></tr>
+<tr><td data-label="At 13.87 degrees">2D airfoil</td><td data-label="Lift">1.713</td><td data-label="Drag">0.030</td><td data-label="Air lets go of the top at">x = 0.80</td></tr>
+<tr><td data-label="At 13.87 degrees">3D wing</td><td data-label="Lift">1.314</td><td data-label="Drag">0.116</td><td data-label="Air lets go of the top at">x = 0.92 in the middle, but it stays on near the tips</td></tr>
+<tr><td data-label="At 13.87 degrees">Prandtl’s theory</td><td data-label="Lift">1.343</td><td data-label="Drag">0.101 from the tips alone</td><td data-label="Air lets go of the top at">Not predicted</td></tr>
+</table></div>
+<p>The whole wing loses lift, not only the tips. Even the middle, 3 chords away from a tip, makes 14% less than the 2D airfoil.</p>
+<p>The tips make the air around the wing sink a little, so the wing feels a smaller angle than it really has. In the middle, the air lets go at the same spot as on a 2D airfoil at 10 degrees.</p>
+<p>That smaller angle also holds off the stall. The price is drag, almost four times the 2D value, and most of it comes from the tips.</p>
+<div><details name="file" data-file="results/comparison.csv"><summary>results/comparison.csv <span>lift and drag</span></summary></details>
+<details name="file" data-file="results/lift_along_span.csv"><summary>results/lift_along_span.csv <span>lift of each strip, with the theory</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>The wingtip</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/naca4412-wing/main/images/tip.png" width="1280" height="800" alt="A cut behind the wing, seen from behind. Arrows curl around a blue vortex just above the wing tip."></figure>
+<p>A cut half a chord behind the wing, seen from behind. The arrows show the wind sideways and up, and the blue spot is the vortex off the tip. The arrows on the right point up because the wind itself is tilted.</p>
+<p>In the last strip the lift goes up again, while the theory says it should go to zero. The vortex sits on top of the tip there, and its low pressure pulls the wing up. The theory treats the wing as a line, so it can’t see that.</p>
+</div></div>
+<div class="split"><h2>The mesh</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>At 10 degrees</th><th>Lift</th><th>Drag</th><th>Air lets go at</th></tr>
+<tr><td data-label="At 10 degrees">Slice of my mesh, no tips</td><td data-label="Lift">1.422</td><td data-label="Drag">0.0243</td><td data-label="Air lets go at">x = 0.917</td></tr>
+<tr><td data-label="At 10 degrees">NASA’s 2D mesh</td><td data-label="Lift">1.431</td><td data-label="Drag">0.0194</td><td data-label="Air lets go at">x = 0.916</td></tr>
+</table></div>
+<p>To check this kind of mesh, I ran a thin slice of the wing with mirrors on both sides. It has no tips, so it should act like the 2D airfoil. Lift is within 1%, but the drag is 25% too high. That is about 0.005, small next to the wing’s 0.116 but not nothing.</p>
+<p>There is only one mesh size in 3D, so I don’t know how much the 3D numbers would still move. The check is at 10 degrees and not 13.87. That is about what the middle of the wing feels, but I would not trust this mesh for a 2D airfoil that close to stall. There is also no wind tunnel data for this wing.</p>
+<div><details name="file" data-file="results/mesh_check.csv"><summary>results/mesh_check.csv <span>the slice against the 2D mesh</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>Runs that went wrong</h2><div class="stack">
+<p><b>20,083 surfaces.</b> Fusion hides a color number in the exported model, and OpenFOAM read it as a surface number. It made 20,083 surfaces, almost all empty, and skipped the thin cells on the wing. Setting those numbers to 0 fixed it.</p>
+<p><b>The round back edge.</b> Fusion rounded the sharp back edge when the airfoil was one closed curve. Now the curve stops early and a short straight line finishes it.</p>
+<p><b>The nose with no thin cells.</b> The thin layers covered only 71% of what I asked for. Making their thickness depend on the cells next to them got it to 97%.</p>
+<p><b>The slice that kept swinging.</b> At 13.87 degrees on an earlier mesh, its lift went up and down between 1.08 and 1.68 and never settled. I don’t know for sure why.</p>
+</div></div>
+<div class="split" id="files"><h2>Files</h2><div class="stack files">
+<p>Open a file to read it here or download it.</p>
+<div><h3>Setup</h3>
+<details name="file" data-file="geometry/make_wing.py"><summary>geometry/make_wing.py <span>builds the wing in Fusion</span></summary></details>
+<details name="file" data-file="geometry/airfoil_points.csv"><summary>geometry/airfoil_points.csv <span>the shape of the airfoil</span></summary></details>
+<details name="file" data-file="system/snappyHexMeshDict"><summary>system/snappyHexMeshDict <span>makes the mesh around the wing</span></summary></details>
+<details name="file" data-file="0/U"><summary>0/U <span>wind speed and angle</span></summary></details>
+<details name="file" data-file="system/controlDict"><summary>system/controlDict <span>solver, steps and output</span></summary></details>
+<details name="file" data-file="system/fvSolution"><summary>system/fvSolution <span>equation solvers and step sizes</span></summary></details>
+</div>
+<div><h3>Runs, comparison and plots</h3>
+<details name="file" data-file="run.sh"><summary>run.sh <span>meshes and runs one simulation</span></summary></details>
+<details name="file" data-file="compare.py"><summary>compare.py <span>lift along the wing and Prandtl’s theory</span></summary></details>
+<details name="file" data-file="plot_span.py"><summary>plot_span.py <span>draws the lift chart</span></summary></details>
+<details name="file" data-file="plot_tip.py"><summary>plot_tip.py <span>draws the vortex</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>References</h2><div class="stack">
+<p>L. Prandtl, <i>Applications of Modern Hydrodynamics to Aeronautics</i>, NACA Report 116 (1921).</p>
+<p>NASA Turbulence Modeling Resource, <a href="https://tmbwg.github.io/turbmodels/naca4412sep_val.html">2D NACA 4412 Airfoil Trailing Edge Separation</a>. The airfoil points come from its mesh.</p>
+</div></div>
+</div></section>
+</main>
+<footer class="band"><div class="in">The project files are in <a href="https://github.com/1prathamp/naca4412-wing">their own repository</a>. The source for this site is on <a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a>, under the <a href="https://github.com/1prathamp/engineering-portfolio/blob/main/LICENSE">MIT License</a>.</div></footer>
+</body>
+</html>

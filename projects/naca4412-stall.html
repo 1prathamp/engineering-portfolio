@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NACA 4412 near stall | Pratham Patil</title>
+<meta name="description" content="Air flowing over a NACA 4412 airfoil close to stall, simulated in OpenFOAM with two turbulence models and compared with wind tunnel measurements.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=4c83a74c">
+<script type="module" src="../assets/dropdowns.js?v=804dfd45"></script>
+<script type="module" src="../assets/files.js?v=a174c289"></script>
+</head>
+<body data-files="https://raw.githubusercontent.com/1prathamp/naca4412-stall/main/">
+<nav class="band blue bar" aria-label="Main"><div class="in">
+<a href="../index.html">Pratham Patil</a>
+<div><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a></div>
+</div></nav>
+<header class="band blue">
+<div class="in">
+<div class="hero">
+<div class="hero-text">
+<h1>NACA 4412 near stall</h1>
+<p><span class="tag">Completed</span></p>
+<p>Air flowing over an airfoil that is close to stalling, simulated in 2D in OpenFOAM with two turbulence models and compared with published wind tunnel measurements and NASA’s own results.</p>
+<div class="jump"><a href="https://github.com/1prathamp/naca4412-stall">View on GitHub</a><a href="#files">See the files here</a></div>
+</div>
+<figure class="plot"><img src="https://raw.githubusercontent.com/1prathamp/naca4412-stall/main/images/velocity.png" width="1938" height="817" alt="Six charts of air speed against height above the airfoil, from x = 0.675 to x = 0.953. Close to the airfoil both simulations are faster than the wind tunnel, and Spalart-Allmaras is further off than k-omega SST. Away from it they agree."></figure>
+</div>
+</div>
+</header>
+<main>
+<section class="band"><div class="in">
+<dl class="facts">
+<div><dt>Average speed gap to the wind tunnel, k-omega SST</dt><dd class="key">0.020</dd></div>
+<div><dt>The same gap, Spalart-Allmaras</dt><dd>0.046</dd></div>
+<div><dt>Lift compared with NASA</dt><dd>Within 0.6%</dd></div>
+<div><dt>Solver</dt><dd>OpenFOAM 14</dd></div>
+</dl>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in">
+<div class="split"><h2>Question</h2><div class="stack">
+<p>At a high enough angle, the air stops following the top of a wing and lets go near the back. That is how a stall starts.</p>
+<p>Can two common turbulence models, Spalart-Allmaras and k-omega SST, predict where the air lets go and how thick the slow region gets?</p>
+</div></div>
+<div class="split"><h2>Setup</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+<tr><td data-label="Setting">Angle of attack</td><td data-label="Value">13.87 degrees</td><td data-label="Why">Same as the experiment</td></tr>
+<tr><td data-label="Setting">Reynolds number</td><td data-label="Value">1.52 million</td><td data-label="Why">Same as the experiment</td></tr>
+<tr><td data-label="Setting">Meshes</td><td data-label="Value">NASA’s own, with 14,336, 57,344 and 229,376 cells</td><td data-label="Why">Three sizes, to check that the mesh is fine enough</td></tr>
+<tr><td data-label="Setting">Outer edge</td><td data-label="Value">100 chords away</td><td data-label="Why">So it does not disturb the airfoil</td></tr>
+<tr><td data-label="Setting">Turbulence in the wind</td><td data-label="Value">Same values NASA used for each model</td><td data-label="Why">So my runs can be compared with NASA’s</td></tr>
+<tr><td data-label="Setting">Steps</td><td data-label="Value">20,000 for every run</td><td data-label="Why">The lift moves by 0.04% or less over the last tenth of each run</td></tr>
+</table></div>
+</div></div>
+<div class="split"><h2>The slow region</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/naca4412-stall/main/images/velocity.png" width="1938" height="817" alt="The same six charts of air speed near the back of the airfoil."></figure>
+<div class="wide"><table class="cards">
+<tr><th>Finest mesh</th><th>Spalart-Allmaras</th><th>k-omega SST</th><th>Wind tunnel</th></tr>
+<tr><td data-label="Finest mesh">Average speed gap to the wind tunnel</td><td data-label="Spalart-Allmaras">0.046</td><td data-label="k-omega SST">0.020</td><td data-label="Wind tunnel">Not applicable</td></tr>
+<tr><td data-label="Finest mesh">Biggest speed gap to the wind tunnel</td><td data-label="Spalart-Allmaras">0.30</td><td data-label="k-omega SST">0.15</td><td data-label="Wind tunnel">Not applicable</td></tr>
+<tr><td data-label="Finest mesh">Air goes backwards at x = 0.897 up to a height of</td><td data-label="Spalart-Allmaras">0.002</td><td data-label="k-omega SST">0.006</td><td data-label="Wind tunnel">0.010</td></tr>
+<tr><td data-label="Finest mesh">Air goes backwards at x = 0.953 up to a height of</td><td data-label="Spalart-Allmaras">0.008</td><td data-label="k-omega SST">0.014</td><td data-label="Wind tunnel">0.018</td></tr>
+<tr><td data-label="Finest mesh">Air lets go at</td><td data-label="Spalart-Allmaras">x = 0.800</td><td data-label="k-omega SST">x = 0.800</td><td data-label="Wind tunnel">Not measured directly</td></tr>
+</table></div>
+<p>Speeds are divided by the experiment’s reference speed, and lengths by the chord. The average covers every measured point, and many of those are far from the airfoil where everything agrees.</p>
+<p>Both models say the air lets go at the same spot, but both make the slow region too thin. Spalart-Allmaras is much worse. So agreeing on where the air lets go does not mean agreeing on what happens after.</p>
+<div><details name="file" data-file="results/comparison.csv"><summary>results/comparison.csv <span>lift, drag and gaps for all six runs</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>What the flow does</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/naca4412-stall/main/images/flow.png" width="1280" height="1024" alt="Air speed around the airfoil for both models. A thin outline near the back shows where the air goes backwards, and it is larger with k-omega SST."></figure>
+<p>Inside the black lines the air goes backwards. The one under the nose is just air turning around the front. The one at the back is the start of the stall.</p>
+</div></div>
+<div class="split"><h2>Pressure</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/naca4412-stall/main/images/pressure.png" width="1280" height="800" alt="Pressure around the airfoil. Both simulations follow the wind tunnel over the front. Near the back the wind tunnel shows more suction than either of them."></figure>
+<p>Both models follow the measurements over the front, but not at the back. From about x = 0.8 the tunnel pressure goes flat at about −0.4, and both models give about −0.1. A slow region that is too thin could explain part of that. The tunnel walls could too. I can’t tell the two apart.</p>
+</div></div>
+<div class="split"><h2>Compared with NASA</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>Finest mesh</th><th>Lift</th><th>Drag</th><th>Air lets go at</th><th>Speed gap to the wind tunnel</th></tr>
+<tr><td data-label="Finest mesh">Spalart-Allmaras, mine</td><td data-label="Lift">1.713</td><td data-label="Drag">0.0302</td><td data-label="Air lets go at">0.800</td><td data-label="Speed gap to the wind tunnel">0.046</td></tr>
+<tr><td data-label="Finest mesh">Spalart-Allmaras, NASA</td><td data-label="Lift">1.721</td><td data-label="Drag">0.0286</td><td data-label="Air lets go at">0.789</td><td data-label="Speed gap to the wind tunnel">0.044</td></tr>
+<tr><td data-label="Finest mesh">k-omega SST, mine</td><td data-label="Lift">1.626</td><td data-label="Drag">0.0308</td><td data-label="Air lets go at">0.800</td><td data-label="Speed gap to the wind tunnel">0.020</td></tr>
+<tr><td data-label="Finest mesh">k-omega SST, NASA</td><td data-label="Lift">1.616</td><td data-label="Drag">0.0311</td><td data-label="Air lets go at">0.777</td><td data-label="Speed gap to the wind tunnel">0.011</td></tr>
+</table></div>
+<p>NASA ran the same meshes and models in its own code, CFL3D. If I match NASA, a gap to the wind tunnel is probably not from my setup.</p>
+<p>Spalart-Allmaras matches closely, except for 5.7% more drag. With k-omega SST my air lets go a bit later, and NASA’s version ends up closer to the experiment. I don’t know why, and I have not tested it.</p>
+<p>NASA calls this a “somewhat weak” test case. The tunnel was small, so its walls probably affected the flow, and the simulation has no walls. The experiment also forced the air to turn turbulent at set points, while mine is turbulent everywhere.</p>
+</div></div>
+<div class="split"><h2>The mesh</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>Cells</th><th>Lift, Spalart-Allmaras</th><th>Speed gap, Spalart-Allmaras</th><th>Lift, k-omega SST</th><th>Speed gap, k-omega SST</th></tr>
+<tr><td data-label="Cells">14,336</td><td data-label="Lift, Spalart-Allmaras">1.698</td><td data-label="Speed gap, Spalart-Allmaras">0.033</td><td data-label="Lift, k-omega SST">1.614</td><td data-label="Speed gap, k-omega SST">0.010</td></tr>
+<tr><td data-label="Cells">57,344</td><td data-label="Lift, Spalart-Allmaras">1.713</td><td data-label="Speed gap, Spalart-Allmaras">0.044</td><td data-label="Lift, k-omega SST">1.629</td><td data-label="Speed gap, k-omega SST">0.020</td></tr>
+<tr><td data-label="Cells">229,376</td><td data-label="Lift, Spalart-Allmaras">1.713</td><td data-label="Speed gap, Spalart-Allmaras">0.046</td><td data-label="Lift, k-omega SST">1.626</td><td data-label="Speed gap, k-omega SST">0.020</td></tr>
+</table></div>
+<p>The coarsest mesh is the closest to the wind tunnel for both models. That is luck. Finer meshes move the answer away from the measurements and then it stays there. The drag still goes up by 1% to 2% on the finest mesh, so it is not completely settled.</p>
+</div></div>
+<div class="split"><h2>Runs that went wrong</h2><div class="stack">
+<p><b>The runs that blew up.</b> k-omega SST crashed over and over. One try looked fine for about 1,400 steps, then wiggles at the nose took over. Smaller corrections in each step and a limit on how sharply the speed can change fixed it.</p>
+<p><b>The run that stopped too early.</b> OpenFOAM decided one run was done while the lift was still climbing. Now every run takes all its steps.</p>
+<p><b>The run that kept swinging.</b> Starting the finest mesh from plain wind made the lift jump between 1.0 and 1.8. Now it starts from the finished answer on the next smaller mesh.</p>
+</div></div>
+<div class="split"><h2>What I learned</h2><div class="stack">
+<p>Check the mesh before believing a good match. If I had stopped at the coarsest one, I would have said k-omega SST almost nails it.</p>
+<p>Not tested: the tunnel walls, the points where the experiment made the flow turbulent, a 3D run, and any other angle. So this shows how the models do just before stall, not at which angle the wing stalls.</p>
+</div></div>
+<div class="split" id="files"><h2>Files</h2><div class="stack files">
+<p>Open a file to read it here or download it.</p>
+<div><h3>Setup</h3>
+<details name="file" data-file="constant/physicalProperties"><summary>constant/physicalProperties <span>viscosity, set from the Reynolds number</span></summary></details>
+<details name="file" data-file="constant/momentumTransport"><summary>constant/momentumTransport <span>turbulence model</span></summary></details>
+<details name="file" data-file="0/U"><summary>0/U <span>wind speed and angle</span></summary></details>
+<details name="file" data-file="system/controlDict"><summary>system/controlDict <span>solver, steps and output</span></summary></details>
+<details name="file" data-file="system/fvSchemes"><summary>system/fvSchemes <span>discretisation schemes</span></summary></details>
+<details name="file" data-file="system/fvSolution"><summary>system/fvSolution <span>equation solvers and step sizes</span></summary></details>
+</div>
+<div><h3>Runs, comparison and plots</h3>
+<details name="file" data-file="get_meshes.sh"><summary>get_meshes.sh <span>downloads NASA’s meshes</span></summary></details>
+<details name="file" data-file="run.sh"><summary>run.sh <span>runs one simulation</span></summary></details>
+<details name="file" data-file="run_all.sh"><summary>run_all.sh <span>runs all six simulations</span></summary></details>
+<details name="file" data-file="start_from.py"><summary>start_from.py <span>starts a finer mesh from a coarser answer</span></summary></details>
+<details name="file" data-file="compare.py"><summary>compare.py <span>compares each run with the wind tunnel and NASA</span></summary></details>
+<details name="file" data-file="plot_velocity.py"><summary>plot_velocity.py <span>draws the speed charts</span></summary></details>
+<details name="file" data-file="plot_pressure.py"><summary>plot_pressure.py <span>draws the pressure chart</span></summary></details>
+<details name="file" data-file="plot_flow.py"><summary>plot_flow.py <span>draws the flow</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>References</h2><div class="stack">
+<p>D. Coles and A. J. Wadcock, “Flying-Hot-Wire Study of Flow Past an NACA 4412 Airfoil at Maximum Lift”, <i>AIAA Journal</i> 17, 321–329 (1979).</p>
+<p>NASA Turbulence Modeling Resource, <a href="https://tmbwg.github.io/turbmodels/naca4412sep_val.html">2D NACA 4412 Airfoil Trailing Edge Separation</a>. The meshes, the measurements and NASA’s results come from there.</p>
+</div></div>
+</div></section>
+</main>
+<footer class="band"><div class="in">The project files are in <a href="https://github.com/1prathamp/naca4412-stall">their own repository</a>. The source for this site is on <a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a>, under the <a href="https://github.com/1prathamp/engineering-portfolio/blob/main/LICENSE">MIT License</a>.</div></footer>
+</body>
+</html>

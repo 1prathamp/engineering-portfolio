@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pressure around a cylinder and along a venturi | Pratham Patil</title>
+<meta name="description" content="Air pressure around a cylinder and along a venturi tube, simulated in OpenFOAM and compared with lab measurements and published data.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=4c83a74c">
+<script type="module" src="../assets/dropdowns.js?v=804dfd45"></script>
+<script type="module" src="../assets/files.js?v=a174c289"></script>
+</head>
+<body data-files="https://raw.githubusercontent.com/1prathamp/cylinder-and-venturi-pressure/main/">
+<nav class="band blue bar" aria-label="Main"><div class="in">
+<a href="../index.html">Pratham Patil</a>
+<div><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a></div>
+</div></nav>
+<header class="band blue">
+<div class="in">
+<div class="hero">
+<div class="hero-text">
+<h1>Pressure around a cylinder and along a venturi</h1>
+<p><span class="tag">Completed</span></p>
+<p>Air flowing past a cylinder in a wind tunnel and through a venturi tube, simulated in OpenFOAM and compared with published data and with my lab team’s own measurements.</p>
+<div class="jump"><a href="https://github.com/1prathamp/cylinder-and-venturi-pressure">View on GitHub</a><a href="#files">See the files here</a></div>
+</div>
+<figure class="plot"><img src="https://raw.githubusercontent.com/1prathamp/cylinder-and-venturi-pressure/main/images/cylinder.png" width="1600" height="800" alt="Two charts of pressure around the cylinder. Our lab points sit below the published line behind the cylinder. The simulation in our tunnel sits below the simulation with the walls far away, and follows our points well at the front."></figure>
+</div>
+</div>
+</header>
+<main>
+<section class="band"><div class="in">
+<dl class="facts">
+<div><dt>Reynolds numbers</dt><dd>34,100 and 71,400</dd></div>
+<div><dt>Gap at the higher speed explained by the tunnel walls</dt><dd class="key">40% to 65%</dd></div>
+<div><dt>Extra suction from the walls, simulated</dt><dd>13% to 16%</dd></div>
+<div><dt>Solver</dt><dd>OpenFOAM 14</dd></div>
+</dl>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in">
+<div class="split"><h2>Question</h2><div class="stack">
+<p>In a fluid mechanics lab at Purdue, my team measured the pressure at 11 holes around a cylinder in a wind tunnel, and at 9 holes along a venturi tube. Two things looked odd.</p>
+<p>The suction behind the cylinder was up to 43% stronger than published measurements. Our cylinder was 2 inches wide in a 14 inch tunnel, so the air had to speed up to squeeze past. Is that enough to explain it?</p>
+<p>The same air goes through the whole venturi, so every hole should give the same flow. The first two gave about half of what the others did. Why?</p>
+</div></div>
+<div class="split"><h2>Setup</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+<tr><td data-label="Setting">Cylinder Reynolds numbers</td><td data-label="Value">34,100 and 71,400</td><td data-label="Why">Our 20 Hz and 40 Hz fan settings</td></tr>
+<tr><td data-label="Setting">Tunnel walls</td><td data-label="Value">3.5 or 20 diameters from the middle</td><td data-label="Why">The first is our tunnel. The second is almost open air</td></tr>
+<tr><td data-label="Setting">Cylinder turbulence model</td><td data-label="Value">k-omega SST, with and without transition</td><td data-label="Why">With transition, the flow can start out laminar at the front</td></tr>
+<tr><td data-label="Setting">Cylinder mesh</td><td data-label="Value">44,400 cells in the tunnel</td><td data-label="Why">Checked against a coarser and a finer mesh</td></tr>
+<tr><td data-label="Setting">Venturi shape</td><td data-label="Value">3 in, down to 2 in, back up to 3 in, as a 5 degree slice</td><td data-label="Why">The tube is round, so one slice is enough</td></tr>
+<tr><td data-label="Setting">Venturi speed</td><td data-label="Value">16.39 m/s at the inlet</td><td data-label="Why">Gives the same pressure at the throat as we measured</td></tr>
+<tr><td data-label="Setting">Venturi mesh</td><td data-label="Value">22,000 cells</td><td data-label="Why">Checked against a coarser and a finer mesh</td></tr>
+<tr><td data-label="Setting">Incoming turbulence</td><td data-label="Value">1% for the cylinder, 5% for the venturi</td><td data-label="Why">Both are guesses. We did not measure it</td></tr>
+</table></div>
+</div></div>
+<div class="split"><h2>The cylinder</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/cylinder-and-venturi-pressure/main/images/cylinder.png" width="1600" height="800" alt="The same two charts of pressure around the cylinder."></figure>
+<div class="wide"><table class="cards">
+<tr><th>Average Cp behind the cylinder</th><th>Re 34,100</th><th>Re 71,400</th></tr>
+<tr><td data-label="Average Cp behind the cylinder">Our lab</td><td data-label="Re 34,100">−1.31</td><td data-label="Re 71,400">−1.62</td></tr>
+<tr><td data-label="Average Cp behind the cylinder">Our lab, walls taken out with a formula</td><td data-label="Re 34,100">−1.05</td><td data-label="Re 71,400">−1.30</td></tr>
+<tr><td data-label="Average Cp behind the cylinder">Published, at Re 140,000</td><td data-label="Re 34,100">−1.13</td><td data-label="Re 71,400">−1.13</td></tr>
+<tr><td data-label="Average Cp behind the cylinder">OpenFOAM in our tunnel, with transition</td><td data-label="Re 34,100">−1.71</td><td data-label="Re 71,400">−1.42</td></tr>
+<tr><td data-label="Average Cp behind the cylinder">OpenFOAM in open air, with transition</td><td data-label="Re 34,100">−1.51</td><td data-label="Re 71,400">−1.25</td></tr>
+<tr><td data-label="Average Cp behind the cylinder">OpenFOAM in our tunnel, turbulent from the start</td><td data-label="Re 34,100">Not run</td><td data-label="Re 71,400">−1.47</td></tr>
+<tr><td data-label="Average Cp behind the cylinder">OpenFOAM in open air, turbulent from the start</td><td data-label="Re 34,100">Not run</td><td data-label="Re 71,400">−1.27</td></tr>
+</table></div>
+<p>Cp is the pressure compared to the air far ahead, divided by ½ρV². More negative means more suction.</p>
+<p>The walls matter. Moving them in to where ours were makes the simulated suction 13% to 16% stronger. A formula from 1944 for this exact problem says 21% to 25% on the same runs. Taken out of our own measurement, that explains about 40% to 65% of the gap at the higher speed. The rest is still open.</p>
+<p>At the lower speed the simulation says there should be more suction, and we measured less. I do not know which one is right. At the very front Cp has to be 1, and we got 0.90 at the lower speed and 1.04 at the higher one, so the air speed or the reference pressure may have been a bit off. That has not been tested.</p>
+<div><details name="file" data-file="results/cylinder.csv"><summary>results/cylinder.csv <span>the pressure at every hole, for every run</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>What the flow does</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/cylinder-and-venturi-pressure/main/images/wake.png" width="1200" height="1920" alt="Four pictures of the wake at a Reynolds number of 71,400. In each one, vortices that turn opposite ways leave the cylinder one after the other."></figure>
+<p>Each picture shows one moment of a run, not the same moment of the swing. The top and bottom edges are where our tunnel walls were.</p>
+</div></div>
+<div class="split"><h2>The venturi</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/cylinder-and-venturi-pressure/main/images/venturi.png" width="1440" height="1120" alt="Two charts along the venturi. The pressure drops at the throat and comes back slowly after it. The simulated flow is nearly the same at every hole, while our first two holes read about half and the hole at 6.5 inches reads too high."></figure>
+<p>Worked out the lab’s way, the simulation gives nearly the same flow at every hole, so the shape of the tube does not cause our low readings. The first two holes are almost the same width, so the pressure between them is tiny. A reading that is off by 30 Pa, or 0.004 psi, is enough to halve the flow. I cannot check that without the instrument.</p>
+<p>At 6.5 inches we measured a higher pressure than even a tube with no friction would give. Friction can only push it lower, so I think that reading is off.</p>
+<div><details name="file" data-file="results/venturi.csv"><summary>results/venturi.csv <span>the pressure and flow at every hole</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>Compared with published data</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>Open air</th><th>Average Cp behind</th><th>Drag</th><th>Strouhal number</th></tr>
+<tr><td data-label="Open air">Published, Re 140,000</td><td data-label="Average Cp behind">−1.13</td><td data-label="Drag">1.23</td><td data-label="Strouhal number">0.179</td></tr>
+<tr><td data-label="Open air">Re 71,400 with transition</td><td data-label="Average Cp behind">−1.25</td><td data-label="Drag">1.13</td><td data-label="Strouhal number">0.232</td></tr>
+<tr><td data-label="Open air">Re 71,400 turbulent from the start</td><td data-label="Average Cp behind">−1.27</td><td data-label="Drag">1.01</td><td data-label="Strouhal number">0.250</td></tr>
+<tr><td data-label="Open air">Re 34,100 with transition</td><td data-label="Average Cp behind">−1.51</td><td data-label="Drag">1.48</td><td data-label="Strouhal number">0.236</td></tr>
+</table></div>
+<p>This is not a close match. The vortices come off 30% to 40% too often, and the strongest suction on the sides is much too strong. A real wake at these speeds is 3D and mine is 2D. That is my main suspect, but I have not run it in 3D. So I trust the difference between two runs, like walls or no walls, more than any single number.</p>
+<p>The cylinder’s mesh is not fully settled either. On 19,746, 44,400 and 99,900 cells, the average Cp behind it in our tunnel is −1.31, −1.42 and −1.48. The effect of the walls is steadier: 12% to 13% on the coarse mesh and 14% to 16% on the normal one.</p>
+<p>The venturi has no published data for this exact tube, so its only check is our lab. Its three meshes agree within 2 Pa.</p>
+</div></div>
+<div class="split"><h2>Runs that went wrong</h2><div class="stack">
+<p><b>The runs that blew up, twice.</b> First with a fixed time step, then again when I let the air cross 4 cells in one step to save time. It took 1.5 cells per step and a limit on how sharply the speed can change from cell to cell. Then I ran all of them again.</p>
+<p><b>The slow start.</b> Runs started at the same time were squeezed onto the same few processor cores, which made the set 3.5 times slower.</p>
+<p><b>The venturi that never settled.</b> One run kept jumping around for all 4000 steps. Smaller corrections in each step fixed it.</p>
+</div></div>
+<div class="split"><h2>What I learned</h2><div class="stack">
+<p>Two ways of taking the walls out gave two different answers, 40% and 65%. If I had only used the formula, I would have said the walls explain most of it and stopped there.</p>
+<p>Not tested: a 3D run, the real turbulence in the tunnel, tunnel walls with friction, and rounder corners in the venturi.</p>
+</div></div>
+<div class="split" id="files"><h2>Files</h2><div class="stack files">
+<p>Open a file to read it here or download it.</p>
+<div><h3>Cylinder setup</h3>
+<details name="file" data-file="cylinder/system/blockMeshDict"><summary>cylinder/system/blockMeshDict <span>tunnel, cylinder and mesh</span></summary></details>
+<details name="file" data-file="cylinder/constant/physicalProperties"><summary>cylinder/constant/physicalProperties <span>viscosity, set from the Reynolds number</span></summary></details>
+<details name="file" data-file="cylinder/constant/momentumTransport"><summary>cylinder/constant/momentumTransport <span>turbulence model</span></summary></details>
+<details name="file" data-file="cylinder/0/U"><summary>cylinder/0/U <span>starting and wall velocities</span></summary></details>
+<details name="file" data-file="cylinder/system/controlDict"><summary>cylinder/system/controlDict <span>solver, time steps and output</span></summary></details>
+<details name="file" data-file="cylinder/system/fvSchemes"><summary>cylinder/system/fvSchemes <span>discretisation schemes</span></summary></details>
+<details name="file" data-file="cylinder/system/fvSolution"><summary>cylinder/system/fvSolution <span>equation solvers</span></summary></details>
+</div>
+<div><h3>Venturi setup</h3>
+<details name="file" data-file="venturi/system/blockMeshDict"><summary>venturi/system/blockMeshDict <span>tube slice and mesh</span></summary></details>
+<details name="file" data-file="venturi/0/U"><summary>venturi/0/U <span>starting and wall velocities</span></summary></details>
+<details name="file" data-file="venturi/system/controlDict"><summary>venturi/system/controlDict <span>solver, steps and output</span></summary></details>
+<details name="file" data-file="venturi/system/fvSolution"><summary>venturi/system/fvSolution <span>equation solvers and stopping rule</span></summary></details>
+</div>
+<div><h3>Runs, comparison and plots</h3>
+<details name="file" data-file="run_cylinder.sh"><summary>run_cylinder.sh <span>runs one cylinder simulation</span></summary></details>
+<details name="file" data-file="run_venturi.sh"><summary>run_venturi.sh <span>runs one venturi simulation</span></summary></details>
+<details name="file" data-file="run_all.sh"><summary>run_all.sh <span>runs all sixteen simulations</span></summary></details>
+<details name="file" data-file="compare_cylinder.py"><summary>compare_cylinder.py <span>works out the pressures and takes the walls out</span></summary></details>
+<details name="file" data-file="compare_venturi.py"><summary>compare_venturi.py <span>works out the pressures and the flow</span></summary></details>
+<details name="file" data-file="plot_cylinder.py"><summary>plot_cylinder.py <span>draws the cylinder charts</span></summary></details>
+<details name="file" data-file="plot_wake.py"><summary>plot_wake.py <span>draws the wake</span></summary></details>
+<details name="file" data-file="plot_venturi.py"><summary>plot_venturi.py <span>draws the venturi charts</span></summary></details>
+<details name="file" data-file="reference/lab-cylinder.csv"><summary>reference/lab-cylinder.csv <span>our cylinder values</span></summary></details>
+<details name="file" data-file="reference/lab-venturi.csv"><summary>reference/lab-venturi.csv <span>our venturi values</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>Credits</h2><div class="stack">
+<p>The lab measurements were made by our lab team: Benton Struchtemeyer, Karna Gajjar, Ian Ristad, Shabkaad Ahmed and me. The simulations and this comparison are my own follow-up.</p>
+</div></div>
+<div class="split"><h2>References</h2><div class="stack">
+<p>B. Cantwell and D. Coles, “An experimental study of entrainment and transport in the turbulent near wake of a circular cylinder”, <i>Journal of Fluid Mechanics</i> 136, 321–374 (1983).</p>
+<p>H. J. Allen and W. G. Vincenti, <a href="https://ntrs.nasa.gov/citations/19930091861">Wall interference in a two-dimensional-flow wind tunnel, with consideration of the effect of compressibility</a>, NACA Report 782 (1944).</p>
+</div></div>
+</div></section>
+</main>
+<footer class="band"><div class="in">The project files are in <a href="https://github.com/1prathamp/cylinder-and-venturi-pressure">their own repository</a>. The source for this site is on <a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a>, under the <a href="https://github.com/1prathamp/engineering-portfolio/blob/main/LICENSE">MIT License</a>.</div></footer>
+</body>
+</html>

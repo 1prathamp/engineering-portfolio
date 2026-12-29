@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drag of a cylinder from its wake | Pratham Patil</title>
+<meta name="description" content="Finding the drag of a cylinder from the slower air behind it, tested in OpenFOAM and compared with lab measurements.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=572c4f29">
+<script type="module" src="../assets/dropdowns.js?v=804dfd45"></script>
+<script type="module" src="../assets/files.js?v=a174c289"></script>
+</head>
+<body data-files="https://raw.githubusercontent.com/1prathamp/cylinder-wake-drag/main/">
+<nav class="band blue bar" aria-label="Main"><div class="in">
+<a href="../index.html">Pratham Patil</a>
+<div><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="https://github.com/1prathamp" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="../assets/icons.svg#github"/></svg></a><a href="https://www.linkedin.com/in/1prathamp/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../assets/icons.svg#linkedin"/></svg></a></div>
+</div></nav>
+<header class="band blue">
+<div class="in">
+<div class="hero">
+<div class="hero-text">
+<h1>Drag of a cylinder from its wake</h1>
+<p><span class="tag">Completed</span></p>
+<p>My lab team worked out a cylinder’s drag from the slower air behind it and got too little. I tested the same method on a wake simulated in OpenFOAM, where the real drag is known.</p>
+<div class="jump"><a href="https://github.com/1prathamp/cylinder-wake-drag">View on GitHub</a><a href="#files">See the files here</a></div>
+</div>
+<figure class="plot"><img src="https://raw.githubusercontent.com/1prathamp/cylinder-wake-drag/main/images/methods.png" width="1600" height="768" alt="Two charts of drag against distance. In the lab and in the simulation our method gives more drag further back. In the simulation the real drag is a flat line far above it, and the full momentum balance sits on that line."></figure>
+</div>
+</div>
+</header>
+<main>
+<section class="band"><div class="in">
+<dl class="facts">
+<div><dt>Reynolds number</dt><dd>24,761</dd></div>
+<div><dt>Share of the real drag our method finds</dt><dd class="key">34% to 59%</dd></div>
+<div><dt>Full momentum balance</dt><dd>within 1%</dd></div>
+<div><dt>Solver</dt><dd>OpenFOAM 14</dd></div>
+</dl>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in">
+<div class="split"><h2>Question</h2><div class="stack">
+<p>In a fluid mechanics lab at Purdue, my team put a 0.75 inch cylinder in a wind tunnel and moved a Pitot tube through its wake at 8, 12 and 16 cylinder widths behind it. The slower air has lost push, and that push went into the cylinder. Add it up and you get the drag.</p>
+<p>We got 0.75, 0.84 and 0.90, when the published value is about 1.2. The drag of a cylinder cannot depend on where I hold the probe. In a second tunnel, a hot film gave 0.09. Is the method wrong, or our measurements?</p>
+</div></div>
+<div class="split"><h2>Setup</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+<tr><td data-label="Setting">Reynolds number</td><td data-label="Value">24,761</td><td data-label="Why">Same as our lab run, 19.1 m/s</td></tr>
+<tr><td data-label="Setting">Walls</td><td data-label="Value">9.33 cylinder widths from the middle</td><td data-label="Why">Our 14 inch tunnel</td></tr>
+<tr><td data-label="Setting">Turbulence model</td><td data-label="Value">k-omega SST with transition</td><td data-label="Why">The front of the cylinder should be laminar at this speed</td></tr>
+<tr><td data-label="Setting">Mesh</td><td data-label="Value">2D, 16,378 cells</td><td data-label="Why">Checked against 31,216 cells</td></tr>
+<tr><td data-label="Setting">Time</td><td data-label="Value">120 time units, averaged over the last 80</td><td data-label="Why">The wake needs time to start swinging regularly</td></tr>
+<tr><td data-label="Setting">Measuring points</td><td data-label="Value">Every 0.1 inch from wall to wall</td><td data-label="Why">The same spacing as our Pitot tube</td></tr>
+<tr><td data-label="Setting">Incoming turbulence</td><td data-label="Value">1%</td><td data-label="Why">A guess. We did not measure it</td></tr>
+</table></div>
+<p>From the speed and pressure at each point I work out what a Pitot tube and a hot film would have read. Neither one sees the plain average speed, because both also pick up the swirls.</p>
+</div></div>
+<div class="split"><h2>The method, tested where the answer is known</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/cylinder-wake-drag/main/images/methods.png" width="1600" height="768" alt="Two charts of drag against distance. In the lab and in the simulation our method gives more drag further back. In the simulation the real drag is a flat line far above it, and the full momentum balance sits on that line."></figure>
+<div class="wide"><table class="cards">
+<tr><th>Widths behind the cylinder</th><th>8</th><th>12</th><th>16</th></tr>
+<tr><td data-label="Widths behind the cylinder">Simulation: real drag, from the force on the cylinder</td><td data-label="8">1.64</td><td data-label="12">1.64</td><td data-label="16">1.64</td></tr>
+<tr><td data-label="Widths behind the cylinder">Simulation: full momentum balance</td><td data-label="8">1.66</td><td data-label="12">1.64</td><td data-label="16">1.65</td></tr>
+<tr><td data-label="Widths behind the cylinder">Simulation: our lab’s method, plain average speed</td><td data-label="8">0.56</td><td data-label="12">0.75</td><td data-label="16">0.97</td></tr>
+<tr><td data-label="Widths behind the cylinder">Simulation: our lab’s method, what a Pitot tube reads</td><td data-label="8">0.03</td><td data-label="12">0.42</td><td data-label="16">0.84</td></tr>
+<tr><td data-label="Widths behind the cylinder">Our lab: Pitot tube</td><td data-label="8">0.75</td><td data-label="12">0.84</td><td data-label="16">0.90</td></tr>
+<tr><td data-label="Widths behind the cylinder">Our lab: compared with the air beside the wake</td><td data-label="8">0.98</td><td data-label="12">1.11</td><td data-label="16">1.24</td></tr>
+</table></div>
+<p><b>The physics works.</b> If I include everything, the lost push matches the force on the cylinder within 1% at all three places.</p>
+<p><b>The short version does not.</b> Our lab’s method keeps only the average speed and ignores any air that is faster than the wind in front. On the same simulated wake it finds only 34% to 59% of the drag, and more the further back you go. That is the same pattern we measured.</p>
+<p><b>What is missing is the pressure.</b> In the full balance, the drop in pressure along the tunnel is worth about 2.0 of drag coefficient. The faster air beside the wake and the swirls take some of that away again. Our report listed the pressure as one possible error. In the simulation it is the main one.</p>
+<div><details name="file" data-file="results/simulations.csv"><summary>results/simulations.csv <span>every method, at every distance</span></summary></details>
+<details name="file" data-file="results/lab.csv"><summary>results/lab.csv <span>our lab’s drag, both ways</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>The wake</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/cylinder-wake-drag/main/images/wake.png" width="1760" height="720" alt="Three charts of air speed across the wake at 8, 12 and 16 widths. The simulated average follows our points well. The dashed line for what a Pitot tube would read is far too high at 8 widths."></figure>
+<p>The lowest speed is within 0.03 of ours at 8 and 12 widths. At 16 widths the simulated wake is deeper, 0.66 against 0.76, and ours is wider at all three.</p>
+<p>The dashed line does not fit at 8 widths. There the simulated swirls are so strong that a Pitot tube would hardly see a wake, and ours clearly did. So the real swirls are weaker than mine, which is what I would expect from a 2D simulation.</p>
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/cylinder-wake-drag/main/images/swirls.png" width="1440" height="704" alt="Spinning air behind the cylinder. Swirls that turn opposite ways follow each other through the three places where we measured, and get weaker."></figure>
+</div></div>
+<div class="split"><h2>The hot film</h2><div class="stack">
+<p>A hot film cannot tell forward from sideways, but at 16 widths that only changes the simulated result from 0.97 to 0.85. Ignoring the fast air matters more: only 13 of the 139 points counted. Compared with the air beside the wake, the result goes from 0.09 to 0.32.</p>
+<p>That still leaves most of the gap. The likely problem is the calibration, because the tunnel’s pressure at the same fan setting was 242 Pa then and 222 Pa when we measured. I cannot check that from here.</p>
+<p>We also tested a rough cylinder, which gave 0.08. I left it out of the simulation, because we did not write down how rough it was.</p>
+</div></div>
+<div class="split"><h2>Compared with published data</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th></th><th>OpenFOAM</th><th>Published</th></tr>
+<tr><td data-label="">Drag coefficient</td><td data-label="OpenFOAM">1.64</td><td data-label="Published">1.13 to 1.20</td></tr>
+<tr><td data-label="">Strouhal number</td><td data-label="OpenFOAM">0.237</td><td data-label="Published">about 0.20</td></tr>
+</table></div>
+<p>The drag is about 40% too high, because the swirls are too strong in 2D. That is why I only use the simulation to test the method against its own real drag, and not to say what the cylinder’s drag is.</p>
+<p>Smaller cells change the real drag from 1.64 to 1.61, and the full balance still matches it within 0.2%. Our method then finds 32% to 58% of the drag, so the conclusion does not depend on the mesh.</p>
+</div></div>
+<div class="split"><h2>Runs that went wrong</h2><div class="stack">
+<p><b>The picture that would not load.</b> I saved the runs in a compact format that my plot script cannot read.</p>
+<p><b>The points from the legend.</b> The script that read our hot film data off a graph also read four dots of the legend.</p>
+<p><b>A mistake in our report.</b> The table says 1.10 at 16 widths, but the text says 0.90. I worked it out again and got 0.90.</p>
+</div></div>
+<div class="split"><h2>What I learned</h2><div class="stack">
+<p>A method can be right and still give the wrong answer, if I use it where its shortcuts do not hold. Testing it on a case where I already know the answer told me more than measuring again would have.</p>
+<p>Not tested: a rough cylinder, the real turbulence in the tunnel, and measuring further back, where the method should work better.</p>
+</div></div>
+<div class="split" id="files"><h2>Files</h2><div class="stack files">
+<p>Open a file to read it here or download it.</p>
+<div><h3>Setup</h3>
+<details name="file" data-file="make_mesh.py"><summary>make_mesh.py <span>draws the tunnel, cylinder and mesh</span></summary></details>
+<details name="file" data-file="make_points.py"><summary>make_points.py <span>puts the measuring points where our probe went</span></summary></details>
+<details name="file" data-file="case/constant/physicalProperties"><summary>case/constant/physicalProperties <span>viscosity, set from the Reynolds number</span></summary></details>
+<details name="file" data-file="case/constant/momentumTransport"><summary>case/constant/momentumTransport <span>turbulence model</span></summary></details>
+<details name="file" data-file="case/0/U"><summary>case/0/U <span>starting and wall velocities</span></summary></details>
+<details name="file" data-file="case/system/controlDict"><summary>case/system/controlDict <span>solver, time steps and output</span></summary></details>
+<details name="file" data-file="case/system/fvSchemes"><summary>case/system/fvSchemes <span>discretisation schemes</span></summary></details>
+<details name="file" data-file="case/system/fvSolution"><summary>case/system/fvSolution <span>equation solvers</span></summary></details>
+</div>
+<div><h3>Runs, comparison and plots</h3>
+<details name="file" data-file="run.sh"><summary>run.sh <span>runs one simulation</span></summary></details>
+<details name="file" data-file="run_all.sh"><summary>run_all.sh <span>runs both meshes</span></summary></details>
+<details name="file" data-file="wake.py"><summary>wake.py <span>works out our lab’s drag again</span></summary></details>
+<details name="file" data-file="compare.py"><summary>compare.py <span>tests every method on the simulated wake</span></summary></details>
+<details name="file" data-file="plot_methods.py"><summary>plot_methods.py <span>draws the drag chart</span></summary></details>
+<details name="file" data-file="plot_wake.py"><summary>plot_wake.py <span>draws the wake profiles</span></summary></details>
+<details name="file" data-file="plot_swirls.py"><summary>plot_swirls.py <span>draws the swirls</span></summary></details>
+<details name="file" data-file="reference/lab-pitot.csv"><summary>reference/lab-pitot.csv <span>our Pitot tube readings</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>Credits</h2><div class="stack">
+<p>The lab measurements were made by our lab team: Benton Struchtemeyer, Ian Ristad, Shabkaad Ahmed, Karna Gajjar and me. The simulation and this comparison are my own follow-up.</p>
+</div></div>
+<div class="split"><h2>References</h2><div class="stack">
+<p>C. Norberg, <i>Effect of Reynolds number and a low-intensity freestream turbulence on the flow around a circular cylinder</i>, Chalmers University of Technology (1987).</p>
+</div></div>
+</div></section>
+</main>
+<footer class="band"><div class="in">The project files are in <a href="https://github.com/1prathamp/cylinder-wake-drag">their own repository</a>. The source for this site is on <a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a>, under the <a href="https://github.com/1prathamp/engineering-portfolio/blob/main/LICENSE">MIT License</a>.</div></footer>
+</body>
+</html>

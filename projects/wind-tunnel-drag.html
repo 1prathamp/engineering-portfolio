@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drag of seven shapes in a wind tunnel | Pratham Patil</title>
+<meta name="description" content="The drag of a plate, cylinders and an airfoil, simulated in OpenFOAM and compared with lab measurements and published data.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=572c4f29">
+<script type="module" src="../assets/dropdowns.js?v=804dfd45"></script>
+<script type="module" src="../assets/files.js?v=a174c289"></script>
+</head>
+<body data-files="https://raw.githubusercontent.com/1prathamp/wind-tunnel-drag/main/">
+<nav class="band blue bar" aria-label="Main"><div class="in">
+<a href="../index.html">Pratham Patil</a>
+<div><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="https://github.com/1prathamp" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="../assets/icons.svg#github"/></svg></a><a href="https://www.linkedin.com/in/1prathamp/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../assets/icons.svg#linkedin"/></svg></a></div>
+</div></nav>
+<header class="band blue">
+<div class="in">
+<div class="hero">
+<div class="hero-text">
+<h1>Drag of seven shapes in a wind tunnel</h1>
+<p><span class="tag">Completed</span></p>
+<p>A plate, three cylinders and an airfoil, simulated in OpenFOAM and compared with published data and with my lab team’s own wind tunnel measurements.</p>
+<div class="jump"><a href="https://github.com/1prathamp/wind-tunnel-drag">View on GitHub</a><a href="#files">See the files here</a></div>
+</div>
+<figure class="plot"><img src="https://raw.githubusercontent.com/1prathamp/wind-tunnel-drag/main/images/drag.png" width="1440" height="960" alt="Dots on one scale for seven shapes. The plate held edge-on and the airfoils agree within a factor of about two and a half, the cylinders are close, and the simulated plate facing the wind is far above our lab."></figure>
+</div>
+</div>
+</header>
+<main>
+<section class="band"><div class="in">
+<dl class="facts">
+<div><dt>Wind</dt><dd>20.0 m/s</dd></div>
+<div><dt>Pressure’s share of the edge-on plate’s drag</dt><dd class="key">95%</dd></div>
+<div><dt>Airfoil at 10 Hz, before and after fixing our math</dt><dd>0.052 and 0.021</dd></div>
+<div><dt>Solver</dt><dd>OpenFOAM 14</dd></div>
+</dl>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in">
+<div class="split"><h2>Question</h2><div class="stack">
+<p>In a fluid mechanics lab at Purdue, my team put seven models on a force balance in a wind tunnel and measured their drag at five wind speeds. For its size, the plate that faces the wind has about 85 times the drag of the airfoil.</p>
+<p>I wanted to know if a simulation gives the same drag, how much of it is pressure and how much is friction, and what the tunnel walls change. The balance only gives the total.</p>
+</div></div>
+<div class="split"><h2>Setup</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+<tr><td data-label="Setting">Shapes</td><td data-label="Value">Plate two ways, three cylinders, airfoil two ways</td><td data-label="Why">The same models as in the lab</td></tr>
+<tr><td data-label="Setting">Airfoil shape</td><td data-label="Value">NACA 0012</td><td data-label="Why">A guess. Nobody wrote down which airfoil it was</td></tr>
+<tr><td data-label="Setting">Wind</td><td data-label="Value">20.0 m/s, and 6.3 m/s for three shapes</td><td data-label="Why">Our 30 Hz and 10 Hz fan settings</td></tr>
+<tr><td data-label="Setting">Tunnel walls</td><td data-label="Value">6 inches above and below, or 20 times the size of the shape</td><td data-label="Why">The first is our tunnel. The second is almost open air</td></tr>
+<tr><td data-label="Setting">Turbulence model</td><td data-label="Value">k-omega SST, with and without transition</td><td data-label="Why">Without transition it is turbulent from the start, which stands in for the rough cylinder</td></tr>
+<tr><td data-label="Setting">Mesh</td><td data-label="Value">2D, 18,000 to 52,000 cells</td><td data-label="Why">Checked against finer or coarser meshes</td></tr>
+<tr><td data-label="Setting">Incoming turbulence</td><td data-label="Value">1%</td><td data-label="Why">A guess. We did not measure it</td></tr>
+</table></div>
+</div></div>
+<div class="split"><h2>Two likely mistakes in our lab report</h2><div class="stack">
+<p>I rebuilt every drag coefficient in our report from the raw readings, and that showed two problems.</p>
+<p><b>The calibration offset.</b> The balance is off by 0.0039 lb. We always subtract the stand on its own from the stand with the model, so the offset cancels out. In the report it was added back in.</p>
+<p><b>The airfoil’s stand.</b> The airfoil uses the same stand as the small cylinder, but the stand readings in the airfoil rows are the large cylinder’s, number for number. It looks like a mix-up, but I cannot prove it.</p>
+<div class="wide"><table class="cards">
+<tr><th>Drag coefficient</th><th>Report, 10 Hz</th><th>Fixed, 10 Hz</th><th>Report, 30 Hz</th><th>Fixed, 30 Hz</th></tr>
+<tr><td data-label="Drag coefficient">Airfoil</td><td data-label="Report, 10 Hz">0.052</td><td data-label="Fixed, 10 Hz">0.021</td><td data-label="Report, 30 Hz">0.035</td><td data-label="Fixed, 30 Hz">0.030</td></tr>
+<tr><td data-label="Drag coefficient">Airfoil, backwards</td><td data-label="Report, 10 Hz">0.073</td><td data-label="Fixed, 10 Hz">0.042</td><td data-label="Report, 30 Hz">0.047</td><td data-label="Fixed, 30 Hz">0.041</td></tr>
+<tr><td data-label="Drag coefficient">Plate, edge-on</td><td data-label="Report, 10 Hz">0.087</td><td data-label="Fixed, 10 Hz">0.068</td><td data-label="Report, 30 Hz">0.077</td><td data-label="Fixed, 30 Hz">0.075</td></tr>
+<tr><td data-label="Drag coefficient">Large cylinder</td><td data-label="Report, 10 Hz">1.385</td><td data-label="Fixed, 10 Hz">1.366</td><td data-label="Report, 30 Hz">1.432</td><td data-label="Fixed, 30 Hz">1.430</td></tr>
+</table></div>
+<p>In the report, the airfoil’s drag coefficient drops steadily as the wind gets faster. With the fixes it stays at about 0.030 from 15 to 30 Hz.</p>
+<div><details name="file" data-file="results/lab.csv"><summary>results/lab.csv <span>our lab’s drag, the report’s way and fixed</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>Results</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/wind-tunnel-drag/main/images/drag.png" width="1440" height="960" alt="Dots on one scale for seven shapes. The plate held edge-on and the airfoils agree within a factor of about two and a half, the cylinders are close, and the simulated plate facing the wind is far above our lab."></figure>
+<div class="wide"><table class="cards">
+<tr><th>At 30 Hz</th><th>Our lab</th><th>OpenFOAM, our tunnel</th><th>OpenFOAM, walls far away</th><th>Published</th></tr>
+<tr><td data-label="At 30 Hz">Plate facing the wind</td><td data-label="Our lab">2.55</td><td data-label="OpenFOAM, our tunnel">6.99</td><td data-label="OpenFOAM, walls far away">3.31</td><td data-label="Published">about 2.0</td></tr>
+<tr><td data-label="At 30 Hz">Large cylinder, smooth</td><td data-label="Our lab">1.43</td><td data-label="OpenFOAM, our tunnel">1.02</td><td data-label="OpenFOAM, walls far away">1.01</td><td data-label="Published">1.23</td></tr>
+<tr><td data-label="At 30 Hz">Large cylinder, rough</td><td data-label="Our lab">1.11</td><td data-label="OpenFOAM, our tunnel">1.22</td><td data-label="OpenFOAM, walls far away">0.74</td><td data-label="Published">None found</td></tr>
+<tr><td data-label="At 30 Hz">Small cylinder</td><td data-label="Our lab">0.95</td><td data-label="OpenFOAM, our tunnel">0.87</td><td data-label="OpenFOAM, walls far away">0.82</td><td data-label="Published">1.13</td></tr>
+<tr><td data-label="At 30 Hz">Plate, edge-on</td><td data-label="Our lab">0.075</td><td data-label="OpenFOAM, our tunnel">0.064</td><td data-label="OpenFOAM, walls far away">0.064</td><td data-label="Published">None found</td></tr>
+<tr><td data-label="At 30 Hz">Airfoil, backwards</td><td data-label="Our lab">0.041</td><td data-label="OpenFOAM, our tunnel">0.029</td><td data-label="OpenFOAM, walls far away">0.028</td><td data-label="Published">About twice the airfoil</td></tr>
+<tr><td data-label="At 30 Hz">Airfoil</td><td data-label="Our lab">0.030</td><td data-label="OpenFOAM, our tunnel">0.012</td><td data-label="OpenFOAM, walls far away">0.012</td><td data-label="Published">0.010</td></tr>
+</table></div>
+<p><b>The edge-on plate is not a friction story.</b> Our report says its drag is mostly friction. In the simulation about 95% of it is pressure. The plate is 5.4 mm thick with square edges, so the air hits a small wall at the front and leaves a small wake at the back.</p>
+<p><b>The plate facing the wind fails.</b> The simulation gives 2.7 times the drag we measured. The likely reason is that it is 2D: the swirls behind the plate stay perfectly lined up along its whole width and pull much harder than real ones. Najjar and Vanka (1995) found the same thing. For this shape, believe the lab.</p>
+<p><b>The airfoil has too much drag in our lab,</b> 2.4 times the simulation at 30 Hz. Our model was only 11.75 inches wide in an 18 inch tunnel, so it had two free ends, and the simulation has none. It may also be a different airfoil.</p>
+<div><details name="file" data-file="results/simulations.csv"><summary>results/simulations.csv <span>every run, split into pressure and friction</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>What the flow does</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/wind-tunnel-drag/main/images/flow.png" width="1789" height="1051" alt="Four pictures of air speed. Behind the plate facing the wind and the large cylinder there are big swirls. Behind the edge-on plate and the airfoil there is only a thin slow line."></figure>
+<p>One moment of each run. Yellow is fast air and dark is slow air. The bottom two are zoomed in.</p>
+</div></div>
+<div class="split"><h2>Compared with published data</h2><div class="stack">
+<p>With the walls far away, the airfoil is 19% above a published calculation, the cylinders are 18% to 27% below measurements, and the plate facing the wind is 65% too high. Its drag was also still climbing when the run ended.</p>
+<p>With cells 0.7 times as big, the airfoil does not change, the edge-on plate changes by 1% and the backwards airfoil by 4%. With cells 1.4 times as big, the large cylinder in our tunnel goes from 1.02 to 0.98.</p>
+</div></div>
+<div class="split"><h2>Runs that went wrong</h2><div class="stack">
+<p><b>The runs that would have taken days.</b> Very thin cells around the sharp corners made the time steps tiny, so one run would have needed more than 10 hours. Thicker cells and a steady solver for the thin shapes fixed it.</p>
+<p><b>The script I edited while it was running.</b> Five runs crashed right after their mesh was done.</p>
+</div></div>
+<div class="split"><h2>What I learned</h2><div class="stack">
+<p>A 0.0039 lb offset is nothing for a cylinder with 3 lb of drag, but it is almost the whole airfoil at the lowest speed. Next time I will check the smallest number first.</p>
+<p>Not tested: the real airfoil shape, the free ends of the models, real surface roughness and the real turbulence in the tunnel.</p>
+</div></div>
+<div class="split" id="files"><h2>Files</h2><div class="stack files">
+<p>Open a file to read it here or download it.</p>
+<div><h3>Setup</h3>
+<details name="file" data-file="make_mesh.py"><summary>make_mesh.py <span>draws the shapes and the mesh</span></summary></details>
+<details name="file" data-file="case/constant/physicalProperties"><summary>case/constant/physicalProperties <span>viscosity, set from the Reynolds number</span></summary></details>
+<details name="file" data-file="case/constant/momentumTransport"><summary>case/constant/momentumTransport <span>turbulence model</span></summary></details>
+<details name="file" data-file="case/0/U"><summary>case/0/U <span>starting and wall velocities</span></summary></details>
+<details name="file" data-file="case/system/controlDict"><summary>case/system/controlDict <span>solver, time steps and output</span></summary></details>
+<details name="file" data-file="case/system/fvSchemes"><summary>case/system/fvSchemes <span>discretisation schemes</span></summary></details>
+<details name="file" data-file="steady/system/controlDict"><summary>steady/system/controlDict <span>the steady version for the thin shapes</span></summary></details>
+<details name="file" data-file="steady/system/fvSolution"><summary>steady/system/fvSolution <span>equation solvers for the steady version</span></summary></details>
+</div>
+<div><h3>Runs, comparison and plots</h3>
+<details name="file" data-file="run.sh"><summary>run.sh <span>runs one simulation</span></summary></details>
+<details name="file" data-file="run_all.sh"><summary>run_all.sh <span>runs all of them</span></summary></details>
+<details name="file" data-file="lab_drag.py"><summary>lab_drag.py <span>works out our lab’s drag again</span></summary></details>
+<details name="file" data-file="compare.py"><summary>compare.py <span>averages the simulated drag</span></summary></details>
+<details name="file" data-file="plot_drag.py"><summary>plot_drag.py <span>draws the drag chart</span></summary></details>
+<details name="file" data-file="plot_flow.py"><summary>plot_flow.py <span>draws the air speed</span></summary></details>
+<details name="file" data-file="reference/lab.csv"><summary>reference/lab.csv <span>our balance readings</span></summary></details>
+<details name="file" data-file="reference/published.csv"><summary>reference/published.csv <span>the published values</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>Credits</h2><div class="stack">
+<p>The lab measurements were made by our lab team: Benton Struchtemeyer, Ian Ristad, Shabkaad Ahmed, Karna Gajjar and me. The simulations and this comparison are my own follow-up.</p>
+</div></div>
+<div class="split"><h2>References</h2><div class="stack">
+<p>F. M. Najjar and S. P. Vanka, “Effects of intrinsic three-dimensionality on the drag characteristics of a normal flat plate”, <i>Physics of Fluids</i> 7, 2516–2518 (1995), as described by <a href="https://arxiv.org/abs/1906.10578">Tian (2019)</a>.</p>
+<p>C. C. Critzos, H. H. Heyson and R. W. Boswinkle, <a href="https://ntrs.nasa.gov/citations/19930084501">Aerodynamic characteristics of NACA 0012 airfoil section at angles of attack from 0° to 180°</a>, NACA TN 3361 (1955).</p>
+<p>R. E. Sheldahl and P. C. Klimas, <i>Aerodynamic characteristics of seven symmetrical airfoil sections through 180-degree angle of attack</i>, Sandia report SAND80-2114 (1981).</p>
+<p>C. Norberg, <i>Effect of Reynolds number and a low-intensity freestream turbulence on the flow around a circular cylinder</i>, Chalmers University of Technology (1987).</p>
+<p>B. Cantwell and D. Coles, “An experimental study of entrainment and transport in the turbulent near wake of a circular cylinder”, <i>Journal of Fluid Mechanics</i> 136, 321–374 (1983).</p>
+</div></div>
+</div></section>
+</main>
+<footer class="band"><div class="in">The project files are in <a href="https://github.com/1prathamp/wind-tunnel-drag">their own repository</a>. The source for this site is on <a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a>, under the <a href="https://github.com/1prathamp/engineering-portfolio/blob/main/LICENSE">MIT License</a>.</div></footer>
+</body>
+</html>

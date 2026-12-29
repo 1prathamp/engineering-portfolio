@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drag and lift of Ahmed bodies | Pratham Patil</title>
+<meta name="description" content="Five simple car shapes with different slants, simulated in OpenFOAM and compared with lab measurements.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=572c4f29">
+<script type="module" src="../assets/dropdowns.js?v=804dfd45"></script>
+<script type="module" src="../assets/files.js?v=a174c289"></script>
+</head>
+<body data-files="https://raw.githubusercontent.com/1prathamp/ahmed-body-slant/main/">
+<nav class="band blue bar" aria-label="Main"><div class="in">
+<a href="../index.html">Pratham Patil</a>
+<div><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="https://github.com/1prathamp" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="../assets/icons.svg#github"/></svg></a><a href="https://www.linkedin.com/in/1prathamp/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../assets/icons.svg#linkedin"/></svg></a></div>
+</div></nav>
+<header class="band blue">
+<div class="in">
+<div class="hero">
+<div class="hero-text">
+<h1>Drag and lift of Ahmed bodies</h1>
+<p><span class="tag">Completed</span></p>
+<p>My lab team measured five simple car shapes with different slants and did not find the famous drag peak. I simulated all five in OpenFOAM to find out why, and nearly got the reason wrong.</p>
+<div class="jump"><a href="https://github.com/1prathamp/ahmed-body-slant">View on GitHub</a><a href="#files">See the files here</a></div>
+</div>
+<figure class="plot"><img src="https://raw.githubusercontent.com/1prathamp/ahmed-body-slant/main/images/slants.png" width="1600" height="768" alt="Two charts against slant angle. Drag: k-epsilon with thick cells is far below our lab for all five bodies, the two setups with thin cells are closer. Lift: thick cells fit our lab at 12.5 degrees but give twice as much at 25 degrees, where the thin cells are closer."></figure>
+</div>
+</div>
+</header>
+<main>
+<section class="band"><div class="in">
+<dl class="facts">
+<div><dt>Bodies</dt><dd>5 slants, 0° to 35°</dd></div>
+<div><dt>Drag with k-omega SST, 4 of 5 bodies</dt><dd class="key">within about 10%</dd></div>
+<div><dt>Drag with k-epsilon, thick cells</dt><dd>25% to 29% too low</dd></div>
+<div><dt>Solver</dt><dd>OpenFOAM 14, 3D</dd></div>
+</dl>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in">
+<div class="split"><h2>Question</h2><div class="stack">
+<p>An Ahmed body is a very simple car shape with a slanted back. In a fluid mechanics lab at Purdue, my team 3D-printed five of them, with slants from 0 to 35 degrees, and measured their drag and lift in a wind tunnel.</p>
+<p>On the usual Ahmed body, drag goes up with the slant angle, reaches a peak at 30 degrees, and then suddenly drops, because the air stops following the slant. Our 30 degree body had the lowest drag of all five instead, and lift peaked already at 12.5 degrees. Was it our models, which are much wider than usual, or did the air leave the slant too early?</p>
+</div></div>
+<div class="split"><h2>Setup</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+<tr><td data-label="Setting">Our bodies</td><td data-label="Value">199.4 mm long, 250 mm wide, 55 mm high</td><td data-label="Why">The same as our prints</td></tr>
+<tr><td data-label="Setting">Tunnel</td><td data-label="Value">457 mm wide and 305 mm high, body in the middle</td><td data-label="Why">Our tunnel. How high the body sat is a guess</td></tr>
+<tr><td data-label="Setting">Wind</td><td data-label="Value">20.0 m/s</td><td data-label="Why">Our 30 Hz fan setting</td></tr>
+<tr><td data-label="Setting">Reynolds number</td><td data-label="Value">270,000, based on the length</td><td data-label="Why">Same as the lab</td></tr>
+<tr><td data-label="Setting">Check body</td><td data-label="Value">The usual full-size one, over a road at 40 m/s</td><td data-label="Why">It has published drag and lift</td></tr>
+<tr><td data-label="Setting">Turbulence models</td><td data-label="Value">Realizable k-epsilon and k-omega SST</td><td data-label="Why">The two most common choices for this shape</td></tr>
+<tr><td data-label="Setting">Mesh</td><td data-label="Value">3D, half a body, 300,000 to 1.5 million cells</td><td data-label="Why">Checked with smaller and bigger cells</td></tr>
+<tr><td data-label="Setting">Cells at the surface</td><td data-label="Value">“Thick”: y+ of about 32. “Thin”: 7 thin layers, y+ of about 4</td><td data-label="Why">k-epsilon is meant for thick ones, k-omega SST works with thin ones</td></tr>
+<tr><td data-label="Setting">Time</td><td data-label="Value">Steady, averaged over the last 500 of 1500 steps</td><td data-label="Why">The numbers never stop moving completely</td></tr>
+<tr><td data-label="Setting">Incoming turbulence</td><td data-label="Value">0.5%</td><td data-label="Why">A guess. We did not measure it</td></tr>
+</table></div>
+</div></div>
+<div class="split"><h2>A body with known answers</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>Full-size body</th><th>Drag</th><th>Lift</th></tr>
+<tr><td data-label="Full-size body">25 degrees, published</td><td data-label="Drag">0.299</td><td data-label="Lift">0.345</td></tr>
+<tr><td data-label="Full-size body">25 degrees, k-epsilon</td><td data-label="Drag">0.308</td><td data-label="Lift">0.236</td></tr>
+<tr><td data-label="Full-size body">25 degrees, k-epsilon, smaller cells</td><td data-label="Drag">0.303</td><td data-label="Lift">0.272</td></tr>
+<tr><td data-label="Full-size body">25 degrees, k-omega SST</td><td data-label="Drag">0.309</td><td data-label="Lift">0.198</td></tr>
+<tr><td data-label="Full-size body">35 degrees, published</td><td data-label="Drag">not listed</td><td data-label="Lift">almost 0</td></tr>
+<tr><td data-label="Full-size body">35 degrees, k-epsilon</td><td data-label="Drag">0.286</td><td data-label="Lift">−0.028</td></tr>
+</table></div>
+<p>Every drag at 25 degrees is within 4%. The lift is 21% to 43% too low, and k-epsilon does better. A published comparison found almost the same problem with k-omega SST. So I ran our five bodies with k-epsilon first.</p>
+</div></div>
+<div class="split"><h2>Our five bodies</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/ahmed-body-slant/main/images/slants.png" width="1600" height="768" alt="Two charts against slant angle. Drag: k-epsilon with thick cells is far below our lab for all five bodies, the two setups with thin cells are closer. Lift: thick cells fit our lab at 12.5 degrees but give twice as much at 25 degrees, where the thin cells are closer."></figure>
+<h3>Drag</h3>
+<div class="wide"><table class="cards">
+<tr><th>Slant</th><th>Our lab</th><th>k-epsilon, thick cells</th><th>k-epsilon, thin cells</th><th>k-omega SST, thin cells</th></tr>
+<tr><td data-label="Slant">0°</td><td data-label="Our lab">0.58</td><td data-label="k-epsilon, thick cells">0.41</td><td data-label="k-epsilon, thin cells">0.63</td><td data-label="k-omega SST, thin cells">0.58</td></tr>
+<tr><td data-label="Slant">12.5°</td><td data-label="Our lab">0.56</td><td data-label="k-epsilon, thick cells">0.41</td><td data-label="k-epsilon, thin cells">0.44</td><td data-label="k-omega SST, thin cells">0.46</td></tr>
+<tr><td data-label="Slant">25°</td><td data-label="Our lab">0.54</td><td data-label="k-epsilon, thick cells">0.38</td><td data-label="k-epsilon, thin cells">0.45</td><td data-label="k-omega SST, thin cells">0.51</td></tr>
+<tr><td data-label="Slant">30°</td><td data-label="Our lab">0.51</td><td data-label="k-epsilon, thick cells">0.38</td><td data-label="k-epsilon, thin cells">0.51</td><td data-label="k-omega SST, thin cells">0.51</td></tr>
+<tr><td data-label="Slant">35°</td><td data-label="Our lab">0.57</td><td data-label="k-epsilon, thick cells">0.42</td><td data-label="k-epsilon, thin cells">0.52</td><td data-label="k-omega SST, thin cells">0.51</td></tr>
+</table></div>
+<h3>Lift</h3>
+<div class="wide"><table class="cards">
+<tr><th>Slant</th><th>Our lab</th><th>k-epsilon, thick cells</th><th>k-epsilon, thin cells</th><th>k-omega SST, thin cells</th></tr>
+<tr><td data-label="Slant">0°</td><td data-label="Our lab">0.13</td><td data-label="k-epsilon, thick cells">0.00</td><td data-label="k-epsilon, thin cells">0.02</td><td data-label="k-omega SST, thin cells">−0.01</td></tr>
+<tr><td data-label="Slant">12.5°</td><td data-label="Our lab">0.77</td><td data-label="k-epsilon, thick cells">0.71</td><td data-label="k-epsilon, thin cells">0.42</td><td data-label="k-omega SST, thin cells">0.36</td></tr>
+<tr><td data-label="Slant">25°</td><td data-label="Our lab">0.51</td><td data-label="k-epsilon, thick cells">1.06</td><td data-label="k-epsilon, thin cells">0.30</td><td data-label="k-omega SST, thin cells">0.33</td></tr>
+<tr><td data-label="Slant">30°</td><td data-label="Our lab">0.34</td><td data-label="k-epsilon, thick cells">0.83</td><td data-label="k-epsilon, thin cells">0.38</td><td data-label="k-omega SST, thin cells">0.42</td></tr>
+<tr><td data-label="Slant">35°</td><td data-label="Our lab">0.30</td><td data-label="k-epsilon, thick cells">0.44</td><td data-label="k-epsilon, thin cells">0.30</td><td data-label="k-omega SST, thin cells">0.27</td></tr>
+</table></div>
+<p><b>First I drew the wrong conclusion.</b> I compared k-epsilon with thick cells to k-omega SST with thin cells, and the model seemed to make all the difference. But I had changed two things at once. With the same thin cells, the lift of k-epsilon at 25 degrees dropped from 1.06 to 0.30, right next to k-omega SST. The cells at the surface matter at least as much as the model.</p>
+<p><b>Drag.</b> k-omega SST is within about 10% for four of the five bodies, and 18% too low at 12.5 degrees. k-epsilon with thick cells is 25% to 29% too low for all of them, even for the one without a slant. No setup has a drag peak at 30 degrees, and neither did our lab.</p>
+<p><b>What the lift says about our lab.</b> Air that follows the slant pulls the back of the body up. At 12.5 degrees our lift fits the setup where the air follows the slant. From 25 degrees on it is closer to the two where the air has left it. So on our models the air probably let go somewhere between 12.5 and 25 degrees, and on the usual body that happens only after 30. This is not proof, because no setup gets the change at the right angle by itself.</p>
+<div><details name="file" data-file="results/simulations.csv"><summary>results/simulations.csv <span>drag and lift of every run</span></summary></details>
+<details name="file" data-file="reference/lab.csv"><summary>reference/lab.csv <span>our balance readings</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>The air over the slant</h2><div class="stack">
+<figure class="plot wide"><img src="https://raw.githubusercontent.com/1prathamp/ahmed-body-slant/main/images/flow.png" width="2240" height="1216" alt="Nine pictures of the air speed behind the bodies with 12.5, 25 and 30 degree slants. With thick cells the fast air follows the slant. With thin cells slow air covers the slant in both models."></figure>
+<p>Red goes with the wind and blue goes backwards. All three columns show the same bodies in the same wind.</p>
+<p><b>k-epsilon, thick cells.</b> The air follows the slant up to 30 degrees and only leaves it at 35.</p>
+<p><b>k-omega SST, thin cells.</b> The air gets slower along the top and leaves at the slant, already at 12.5 degrees.</p>
+<p><b>k-epsilon, thin cells.</b> The air already comes off at the rounded nose. So it gets similar numbers for a different reason, and I trust it the least.</p>
+</div></div>
+<div class="split"><h2>Is it the width?</h2><div class="stack">
+<div class="wide"><table class="cards">
+<tr><th>25 degrees, k-epsilon</th><th>Drag</th><th>Lift</th></tr>
+<tr><td data-label="25 degrees, k-epsilon">250 mm wide, thick cells</td><td data-label="Drag">0.384</td><td data-label="Lift">1.065</td></tr>
+<tr><td data-label="25 degrees, k-epsilon">74 mm wide, thick cells</td><td data-label="Drag">0.434</td><td data-label="Lift">0.486</td></tr>
+<tr><td data-label="25 degrees, k-epsilon">250 mm wide, thin cells</td><td data-label="Drag">0.455</td><td data-label="Lift">0.297</td></tr>
+<tr><td data-label="25 degrees, k-epsilon">74 mm wide, thin cells</td><td data-label="Drag">0.475</td><td data-label="Lift">0.270</td></tr>
+</table></div>
+<p>As long as the air follows the slant, the usual width has 13% more drag and less than half the lift. When the air has already let go, the two are almost the same. Venning and others (2015) found that swirls at the two sides hold the air on the slant, but only on a narrow body. Ours are 4.5 times as wide as they are high. So even with perfect measurements, I would not expect our models to show the famous peak.</p>
+</div></div>
+<div class="split"><h2>How sure am I?</h2><div class="stack">
+<p><b>The mesh.</b> With k-epsilon at 25 degrees, 294,000, 665,000 and 1.53 million cells give a drag of 0.386, 0.384 and 0.375, and a lift of 1.06, 1.07 and 0.99. That looks settled, but thinner cells at the surface change a lot. A normal mesh check would have told me that everything was fine.</p>
+<p><b>The wiggles.</b> With thin cells the lift keeps moving by 0.10 to 0.32 around its average, so I only compare big differences there.</p>
+<p><b>The lab.</b> I worked out every coefficient again from the balance readings, and they all agree with our report within 0.005. The drag of the 30 degree body may be up to 6% too low, because its wind-off reading was odd.</p>
+</div></div>
+<div class="split"><h2>Runs that went wrong</h2><div class="stack">
+<p><b>Two changes at once.</b> I nearly wrote that k-omega SST is simply the better model here. It also had thinner cells. Running k-epsilon with the same cells took another three hours and changed the answer.</p>
+<p><b>Too short.</b> The lift of the check body looked perfect after 500 steps. Then it slowly dropped for another 500. Every run now has 1500.</p>
+<p><b>The files that could not find their numbers.</b> When the mesh is split over 8 processor cores, each piece looks for the settings in its own folder. I had to copy them there.</p>
+</div></div>
+<div class="split"><h2>What I learned</h2><div class="stack">
+<p>Change one thing at a time. And passing a check on one body does not mean a setup is right for another one: the setup that won on the full-size body had the worst drag for our small ones.</p>
+<p>Not tested: the pylon that held our models, the rough surface of the prints, the slower wind speeds, k-omega SST with thick cells, and a simulation that follows the swirls in time.</p>
+</div></div>
+<div class="split" id="files"><h2>Files</h2><div class="stack files">
+<p>Open a file to read it here or download it.</p>
+<div><h3>Setup</h3>
+<details name="file" data-file="make_body.py"><summary>make_body.py <span>draws the body for a slant angle</span></summary></details>
+<details name="file" data-file="setups/lab"><summary>setups/lab <span>sizes and wind for our bodies</span></summary></details>
+<details name="file" data-file="setups/full"><summary>setups/full <span>sizes and wind for the usual body</span></summary></details>
+<details name="file" data-file="system/snappyHexMeshDict"><summary>system/snappyHexMeshDict <span>fits the mesh around the body</span></summary></details>
+<details name="file" data-file="constant/momentumTransport"><summary>constant/momentumTransport <span>turbulence model</span></summary></details>
+<details name="file" data-file="0/U"><summary>0/U <span>starting and wall velocities</span></summary></details>
+<details name="file" data-file="system/controlDict"><summary>system/controlDict <span>solver, steps and output</span></summary></details>
+<details name="file" data-file="system/fvSchemes"><summary>system/fvSchemes <span>discretisation schemes</span></summary></details>
+<details name="file" data-file="system/fvSolution"><summary>system/fvSolution <span>equation solvers</span></summary></details>
+</div>
+<div><h3>Runs, comparison and plots</h3>
+<details name="file" data-file="run.sh"><summary>run.sh <span>runs one body</span></summary></details>
+<details name="file" data-file="run_all.sh"><summary>run_all.sh <span>runs all of them</span></summary></details>
+<details name="file" data-file="lab.py"><summary>lab.py <span>works out our lab’s drag and lift again</span></summary></details>
+<details name="file" data-file="compare.py"><summary>compare.py <span>averages each run and puts it next to the lab</span></summary></details>
+<details name="file" data-file="plot_slants.py"><summary>plot_slants.py <span>draws the drag and lift chart</span></summary></details>
+<details name="file" data-file="plot_flow.py"><summary>plot_flow.py <span>draws the air over the slant</span></summary></details>
+</div>
+</div></div>
+<div class="split"><h2>Credits</h2><div class="stack">
+<p>The bodies were printed and measured by our lab team: Shabkaad Ahmed, Benton Struchtemeyer, Ian Ristad and me. The simulations and this comparison are my own follow-up.</p>
+</div></div>
+<div class="split"><h2>References</h2><div class="stack">
+<p>S. R. Ahmed, G. Ramm and G. Faltin, <i>Some salient features of the time-averaged ground vehicle wake</i>, SAE paper 840300 (1984).</p>
+<p>W. Meile and others, <i>Experiments and numerical simulations on the aerodynamics of the Ahmed body</i>, CFD Letters 3(1) (2011), as listed by <a href="https://arxiv.org/abs/2407.20801">Ashton and others (2024)</a>.</p>
+<p>S. Kanagalingam and Y. E. William, <a href="https://doi.org/10.4271/02-16-04-0028">Assessment of Computational Fluid Dynamics Reynolds-Averaged Navier–Stokes Models for Bluff Bodies Aerodynamics</a> (2023).</p>
+<p>J. Venning and others, <a href="https://doi.org/10.1007/s00348-015-1996-5">The effect of aspect ratio on the wake of the Ahmed body</a>, Experiments in Fluids 56 (2015).</p>
+</div></div>
+</div></section>
+</main>
+<footer class="band"><div class="in">The project files are in <a href="https://github.com/1prathamp/ahmed-body-slant">their own repository</a>. The source for this site is on <a href="https://github.com/1prathamp/engineering-portfolio">GitHub</a>, under the <a href="https://github.com/1prathamp/engineering-portfolio/blob/main/LICENSE">MIT License</a>.</div></footer>
+</body>
+</html>

@@ -37,6 +37,7 @@ html{scroll-padding-top:76px}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
 nav a:hover{text-decoration:underline}
 nav .in>div{display:flex;gap:24px}
+nav svg{width:24px;height:24px;fill:currentColor}
 
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero-text{display:grid;gap:20px}
@@ -123,7 +124,8 @@ details>a{display:inline-block;padding-block:10px}
 /* Phones and narrow windows */
 @media(max-width:820px){
   .band{padding-block:32px}
-  .bar .in>div{gap:16px}
+  .bar .in,.bar .in>div{gap:0 10px}
+  nav svg{width:22px;height:22px}
   .bar a{font-size:16px}
   .hero.home{grid-template-columns:minmax(0,1fr)}
   .hero-text p{font-size:18px}
